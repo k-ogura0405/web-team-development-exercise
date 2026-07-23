@@ -1,26 +1,147 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>車両詳細 | Eterno623 むつみ商会</title>
     <!-- 共通スタイルシートの読み込み -->
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/VehicleDetails.css">
     <!-- 共通JavaScriptの読み込み (Web Components用) -->
     <script src="../js/common.js" defer></script>
 </head>
+
 <body>
     <!-- 共通ヘッダーコンポーネント -->
     <custom-header></custom-header>
-    
-    <main>
-        <div style="max-width: 1200px; margin: 0 auto; padding: 80px 40px; text-align: center;">
-            <h1 style="font-size: 32px; color: #001a57; margin-bottom: 20px;">車両詳細</h1>
-            <p style="font-size: 16px; color: #666666;">ここに車両の詳細情報が入ります。</p>
+
+    <main class="details-main">
+        <div class="details-container">
+            
+            <!-- セクション1: 車両詳細 -->
+            <section class="details-section">
+                <h2 class="details-section-title">車両詳細</h2>
+                
+                <div class="details-grid-wrapper">
+                    <!-- 左側: 画像エリア -->
+                    <div class="details-images-area">
+                        <div class="main-image-box" style="background-image: url('../images/top/slide1.png');"></div>
+                        <div class="thumbnail-list">
+                            <div class="thumb-item" style="background-image: url('../images/top/slide1.png');"></div>
+                            <div class="thumb-item interior-thumb">
+                                <span>車内写真</span>
+                            </div>
+                            <div class="thumb-item" style="background-image: url('../images/top/slide1.png');"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 右側: スペックテーブル -->
+                    <div class="details-spec-area">
+                        <h1 class="spec-car-name">MINI COOPER S<br><span class="sub-name">PAUL SMITH EDITION</span></h1>
+                        <div class="orange-divider"></div>
+                        
+                        <table class="spec-table">
+                            <tr>
+                                <th>車名</th>
+                                <td>MINI COOPER S PAUL SMITH EDITION</td>
+                            </tr>
+                            <tr>
+                                <th>カラー</th>
+                                <td>グリーン</td>
+                            </tr>
+                            <tr>
+                                <th>人数</th>
+                                <td>4人</td>
+                            </tr>
+                            <tr>
+                                <th>クラス</th>
+                                <td>コンパクトサイズ</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- セクション2: 料金体系 -->
+            <section class="price-system-section">
+                <h2 class="details-section-title">料金体系</h2>
+                
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>6 <span class="unit">時間以下</span></th>
+                            <th>12 <span class="unit">時間以下</span></th>
+                            <th>24 <span class="unit">時間以下</span></th>
+                            <th>24 <span class="unit">時間以降</span><span class="sub-unit">(1日ごと)</span></th>
+                            <th>24 <span class="unit">時間以降</span><span class="sub-unit">(1時間ごと)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>11,000円</td>
+                            <td>13,200円</td>
+                            <td>16,500円</td>
+                            <td>12,100円</td>
+                            <td>2,530円</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- セクション3: オプション保証 -->
+            <section class="option-insurance-section">
+                <h2 class="details-section-title">オプション保証</h2>
+                
+                <table class="option-table">
+                    <thead>
+                        <tr>
+                            <th class="col-half">免責保証料</th>
+                            <th class="col-half">フルカバー補償</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="price-row">
+                            <td>2,200円 / 24h</td>
+                            <td>免責保証料+2,200円 / 24h</td>
+                        </tr>
+                        <tr class="desc-row">
+                            <td>保険が適用される事故の場合、自己負担額のお支払いが免除されることがあります。<br>詳しくはページ下の注意事項をご覧ください。</td>
+                            <td>自己負担額の免除に加え、ノンオペレーションチャージ(NOC)のお支払いが免除されます。<br>詳しくはページ下の注意事項をご覧ください。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- セクション4: ボタンエリア -->
+            <div class="actions-area">
+                <a href="top.html#vehicles-price-section" class="orange-action-btn btn-list">
+                    <span class="arrow-icon">▶</span>車両一覧はこちら
+                </a>
+                <a href="tel:019-681-4623" class="orange-action-btn btn-contact">
+                    <span class="arrow-icon">▶</span>お問い合わせはこちら
+                </a>
+            </div>
+            
+            <!-- セクション5: 注意事項 -->
+            <section class="notes-section">
+                <h2 class="details-section-title">注意事項</h2>
+                <ul class="notes-list">
+                    <li>受付時は〇〇〇〇と〇〇〇〇の用意が必要になります、お持ちではない場合は事前に〇〇〇〇の用意が必要です。</li>
+                    <li>事前に〇〇〇〇の用意が必要です。</li>
+                    <li>〇〇〇〇の用意が必要になりますがお持ちではない場合は事前に〇〇〇〇の用意が必要です。</li>
+                    <li>受付時は〇〇〇〇と〇〇〇〇の用意が必要になります。</li>
+                    <li>お持ちではない場合は事前に〇〇〇〇の用意が必要です。</li>
+                    <li>〇〇〇〇の用意が必要です。</li>
+                    <li>用意が必要に〇〇〇〇の用意が必要です。</li>
+                </ul>
+            </section>
+            
         </div>
     </main>
 
     <!-- 共通フッターコンポーネント -->
     <custom-footer></custom-footer>
 </body>
+
 </html>

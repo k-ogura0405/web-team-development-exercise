@@ -3,6 +3,10 @@
    ========================================== */
 
 /* 全体レイアウト */
+html {
+  scroll-behavior: smooth;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -161,6 +165,7 @@ main {
   padding: 35px 0 25px 0;
   width: 100%;
   margin-top: auto;
+  position: relative;
 }
 
 .footer-container {
@@ -172,6 +177,7 @@ main {
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  position: relative;
 }
 
 .footer-contact-label {
@@ -204,6 +210,44 @@ main {
   margin: 15px 0 0 0;
   font-size: 12px;
   opacity: 0.7;
+}
+
+/* 今すぐお問い合わせボタン (丸型オレンジ) */
+.footer-btn-contact-circle {
+  position: fixed;
+  right: 30px;
+  bottom: 40px;
+  width: 110px;
+  height: 110px;
+  background-color: #e87a1e; /* オレンジ */
+  border-radius: 50%;
+  color: #ffffff;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.4;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.2s ease, box-shadow 0.3s ease;
+  z-index: 9999;
+}
+
+.footer-btn-contact-circle:hover {
+  transform: translateY(-4px) scale(1.05);
+  background-color: #f38f3c; /* 少し明るいオレンジ */
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.footer-btn-contact-circle .btn-text-line {
+  display: block;
+}
+
+.footer-btn-contact-circle .btn-arrow {
+  font-size: 16px;
+  margin-top: 2px;
 }
 
 /* ------------------------------------------
@@ -269,5 +313,17 @@ main {
   
   .footer-contact-phone {
     font-size: 24px;
+  }
+  
+  /* スマホ表示時のお問い合わせボタン調整 */
+  .footer-btn-contact-circle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    margin: 0;
+    width: 85px;
+    height: 85px;
+    font-size: 11px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   }
 }

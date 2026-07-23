@@ -22,7 +22,7 @@ class CustomHeader extends HTMLElement {
             <nav class="header-nav">
               <ul class="nav-list">
                 <li class="nav-item"><a href="/html/top.html">トップ</a></li>
-                <li class="nav-item"><a href="/html/VehicleList.html">車両一覧</a></li>
+                <li class="nav-item"><a href="/html/top.html#vehicles-price-section">車両・料金</a></li>
                 <li class="nav-item"><a href="/html/UserGuide.html">初めての方へ</a></li>
                 <li class="nav-item"><a href="/html/AboutUs.html">会社概要</a></li>
               </ul>
@@ -48,6 +48,13 @@ class CustomFooter extends HTMLElement {
             <a href="tel:019-681-4623">019-681-4623</a>
           </p>
           <p class="footer-copyright">&copy;2026 morijyobi All right reserved.</p>
+          
+          <!-- 今すぐお問い合わせボタン (丸型オレンジ) -->
+          <a href="tel:019-681-4623" class="footer-btn-contact-circle">
+            <span class="btn-text-line">今すぐ</span>
+            <span class="btn-text-line">お問い合わせ</span>
+            <span class="btn-arrow">&rarr;</span>
+          </a>
         </div>
       </footer>
     `;

@@ -1,1 +1,410 @@
-    
+/* ==========================================
+   車両詳細画面 (VehicleDetails.css)
+   ========================================== */
+
+.details-main {
+    width: 100%;
+    background-color: #fcfcfc;
+    padding: 40px 0 80px 0;
+    color: #333333;
+}
+
+.details-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+/* セクション共通タイトル */
+.details-section-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #222222;
+    margin: 0 0 30px 0;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #222222;
+    letter-spacing: 1px;
+}
+
+/* --- 1. 車両詳細エリア --- */
+.details-section {
+    margin-bottom: 50px;
+}
+
+.details-grid-wrapper {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 50px;
+}
+
+/* 左側: 画像エリア */
+.details-images-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.main-image-box {
+    width: 100%;
+    height: 380px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.thumbnail-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.thumb-item {
+    height: 90px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid #cccccc;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+/* 車内写真プレースホルダー */
+.interior-thumb {
+    background-color: #999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #111111;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 右側: スペックエリア */
+.details-spec-area {
+    display: flex;
+    flex-direction: column;
+}
+
+.spec-car-name {
+    font-size: 28px;
+    font-weight: 800;
+    color: #111111;
+    margin: 0 0 15px 0;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+}
+
+.spec-car-name .sub-name {
+    font-size: 24px;
+}
+
+.orange-divider {
+    width: 100%;
+    height: 4px;
+    background-color: #e87a1e; /* オレンジ */
+    margin-bottom: 25px;
+}
+
+.spec-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.spec-table tr {
+    border-bottom: 1px solid #cccccc;
+}
+
+.spec-table tr:first-child {
+    border-top: 1px solid #cccccc;
+}
+
+.spec-table th,
+.spec-table td {
+    padding: 18px 20px;
+    font-size: 16px;
+    text-align: left;
+}
+
+.spec-table th {
+    width: 100px;
+    font-weight: bold;
+    color: #111111;
+}
+
+.spec-table td {
+    color: #333333;
+}
+
+/* --- 2. 料金体系セクション --- */
+.price-system-section {
+    margin-bottom: 50px;
+}
+
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #cccccc;
+}
+
+.price-table th,
+.price-table td {
+    border: 1px solid #cccccc;
+    padding: 18px;
+    text-align: center;
+}
+
+.price-table th {
+    background-color: #001a57; /* 深い紺色 */
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.price-table th .unit {
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.price-table th .sub-unit {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    opacity: 0.9;
+    margin-top: 2px;
+}
+
+.price-table td {
+    background-color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    color: #111111;
+}
+
+/* --- 3. オプション保証セクション --- */
+.option-insurance-section {
+    margin-bottom: 50px;
+}
+
+.option-table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #cccccc;
+}
+
+.option-table th,
+.option-table td {
+    border: 1px solid #cccccc;
+    padding: 15px 25px;
+    text-align: center;
+}
+
+.option-table th {
+    background-color: #001a57; /* 紺色 */
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.option-table .col-half {
+    width: 50%;
+}
+
+.option-table .price-row td {
+    background-color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    color: #111111;
+    padding: 18px;
+}
+
+.option-table .desc-row td {
+    background-color: #ffffff;
+    font-size: 14px;
+    color: #555555;
+    line-height: 1.6;
+    text-align: left;
+    vertical-align: top;
+    padding: 20px 25px;
+}
+
+/* --- 4. ボタンエリア --- */
+.actions-area {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin: 60px 0;
+}
+
+.orange-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 320px;
+    height: 64px;
+    background-color: #e87a1e; /* オレンジ */
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.orange-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    background-color: #f38f3c; /* 少し明るいオレンジ */
+}
+
+.orange-action-btn .arrow-icon {
+    font-size: 14px;
+}
+
+/* --- 5. 注意事項セクション --- */
+.notes-section {
+    margin-bottom: 30px;
+}
+
+.notes-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.notes-list li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #333333;
+    margin-bottom: 12px;
+}
+
+.notes-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #333333;
+    font-size: 18px;
+}
+
+/* --- レスポンシブ対応 --- */
+@media (max-width: 992px) {
+    .details-grid-wrapper {
+        gap: 30px;
+    }
+    .main-image-box {
+        height: 300px;
+    }
+    .thumb-item {
+        height: 70px;
+    }
+    .interior-thumb {
+        font-size: 14px;
+    }
+    .spec-car-name {
+        font-size: 24px;
+    }
+    .spec-car-name .sub-name {
+        font-size: 20px;
+    }
+    .spec-table th,
+    .spec-table td {
+        padding: 14px 15px;
+        font-size: 15px;
+    }
+    .price-table th,
+    .price-table td {
+        padding: 12px;
+        font-size: 14px;
+    }
+    .price-table td {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .details-grid-wrapper {
+        grid-template-columns: 1fr; /* 縦1列に */
+        gap: 40px;
+    }
+    .main-image-box {
+        height: 350px;
+    }
+    .thumb-item {
+        height: 90px;
+    }
+    .interior-thumb {
+        font-size: 16px;
+    }
+    .price-table {
+        display: block;
+        overflow-x: auto; /* テーブル横スクロール対応 */
+        white-space: nowrap;
+    }
+    .option-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    .option-table .desc-row td {
+        white-space: normal; /* 説明文は改行を有効に */
+        min-width: 250px;
+    }
+    .actions-area {
+        flex-direction: column; /* ボタンを縦並び */
+        align-items: center;
+        gap: 20px;
+    }
+    .orange-action-btn {
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+@media (max-width: 480px) {
+    .details-main {
+        padding: 20px 0 50px 0;
+    }
+    .details-section-title {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+    .main-image-box {
+        height: 220px;
+    }
+    .thumb-item {
+        height: 55px;
+    }
+    .interior-thumb {
+        font-size: 12px;
+    }
+    .spec-car-name {
+        font-size: 20px;
+    }
+    .spec-car-name .sub-name {
+        font-size: 17px;
+    }
+    .spec-table th,
+    .spec-table td {
+        padding: 10px;
+        font-size: 14px;
+    }
+    .notes-list li {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}
