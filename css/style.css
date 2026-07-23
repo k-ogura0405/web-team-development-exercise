@@ -210,9 +210,9 @@ main {
 
 /* 今すぐお問い合わせボタン (丸型オレンジ) */
 .footer-btn-contact-circle {
-  position: absolute;
+  position: fixed;
   right: 30px;
-  top: -70px;
+  bottom: 40px;
   width: 110px;
   height: 110px;
   background-color: #e87a1e; /* オレンジ */
@@ -226,9 +226,9 @@ main {
   font-size: 13px;
   font-weight: bold;
   line-height: 1.4;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
   transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.2s ease, box-shadow 0.3s ease;
-  z-index: 10;
+  z-index: 9999;
 }
 
 .footer-btn-contact-circle:hover {
@@ -313,13 +313,13 @@ main {
   
   /* スマホ表示時のお問い合わせボタン調整 */
   .footer-btn-contact-circle {
-    position: relative;
-    right: auto;
-    top: auto;
-    margin: 15px auto 5px auto;
-    width: 95px;
-    height: 95px;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    margin: 0;
+    width: 85px;
+    height: 85px;
     font-size: 11px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   }
 }
