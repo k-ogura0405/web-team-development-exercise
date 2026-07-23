@@ -1,26 +1,84 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>会社概要 | Eterno623 むつみ商会</title>
     <!-- 共通スタイルシートの読み込み -->
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/AboutUs.css">
     <!-- 共通JavaScriptの読み込み (Web Components用) -->
     <script src="../js/common.js" defer></script>
 </head>
+
 <body>
     <!-- 共通ヘッダーコンポーネント -->
     <custom-header></custom-header>
-    
-    <main>
-        <div style="max-width: 1200px; margin: 0 auto; padding: 80px 40px; text-align: center;">
-            <h1 style="font-size: 32px; color: #001a57; margin-bottom: 20px;">会社概要</h1>
-            <p style="font-size: 16px; color: #666666;">ここに会社概要のコンテンツが入ります。</p>
+
+    <main class="about-main">
+        <div class="about-container">
+            <h1 class="about-page-title">会社概要</h1>
+            
+            <!-- 店舗外観画像 -->
+            <div class="shop-image-wrapper">
+                <img src="../images/about_us_shop.png" alt="Eterno623 むつみ商会 店舗外観" class="shop-main-image">
+            </div>
+            
+            <!-- 会社情報とマップの2カラムエリア -->
+            <div class="about-grid-wrapper">
+                <!-- 左側: 会社情報テーブル -->
+                <div class="company-info-area">
+                    <table class="company-table">
+                        <tr>
+                            <th>会社名</th>
+                            <td>株式会社むつみ商会</td>
+                        </tr>
+                        <tr>
+                            <th>所在地</th>
+                            <td>〒020-0402 岩手県盛岡市黒川９地割１－１</td>
+                        </tr>
+                        <tr>
+                            <th>創立年月</th>
+                            <td>平成20年8月8日</td>
+                        </tr>
+                        <tr>
+                            <th>TEL</th>
+                            <td>019-681-4623</td>
+                        </tr>
+                        <tr>
+                            <th>FAX</th>
+                            <td>019-675-1124</td>
+                        </tr>
+                        <tr>
+                            <th>会社情報</th>
+                            <td>中古車販売・レンタカーしています。</td>
+                        </tr>
+                        <tr>
+                            <th>代表者名</th>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <th>営業時間・定休日</th>
+                            <td>A.M 9:00 〜 P.M 7:00 毎週水曜日休み 年末年始・GW・お盆</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <!-- 右側: マップエリア -->
+                <div class="map-area">
+                    <h2 class="map-section-title">マップ</h2>
+                    <div class="google-map-wrapper">
+                        <!-- Googleマップの埋め込み (〒020-0402 岩手県盛岡市黒川９地割１－１) -->
+                        <iframe src="https://maps.google.com/maps?q=%E2%80%92020-0402%20%E5%B2%A9%E6%89%8B%E7%9C%8C%E7%9B%9B%E5%B2%A1%E5%B8%82%E9%BB%92%E5%B7%9D%EF%BC%99%E5%9C%B0%E5%89%B2%EF%BC%91%EF%BC%8D%EF%BC%91&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="360" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
         </div>
     </main>
 
     <!-- 共通フッターコンポーネント -->
     <custom-footer></custom-footer>
 </body>
+
 </html>

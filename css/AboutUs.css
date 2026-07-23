@@ -1,0 +1,192 @@
+/* ==========================================
+   会社概要画面 (AboutUs.css)
+   ========================================== */
+
+.about-main {
+    width: 100%;
+    background-color: #fcfcfc;
+    padding: 40px 0 80px 0;
+    color: #333333;
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+/* ページタイトル */
+.about-page-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #222222;
+    margin: 0 0 30px 0;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #222222;
+    letter-spacing: 1px;
+}
+
+/* 店舗画像 */
+.shop-image-wrapper {
+    width: 100%;
+    margin-bottom: 50px;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.shop-main-image {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+}
+
+/* 会社情報とマップのグリッド */
+.about-grid-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+/* 左側: 会社情報テーブル */
+.company-info-area {
+    width: 100%;
+}
+
+.company-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.company-table tr {
+    /* 行ごとの区切りはないが、下にマージンをとるためにpaddingで調整 */
+}
+
+.company-table th,
+.company-table td {
+    padding: 14px 15px;
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+.company-table th {
+    background-color: #001a57; /* 紺色 */
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    width: 150px;
+    min-width: 150px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.company-table td {
+    color: #222222;
+    text-align: left;
+    border-bottom: 2px solid #e87a1e; /* オレンジ色の下線 */
+    padding-left: 25px;
+}
+
+/* 右側: マップエリア */
+.map-area {
+    width: 100%;
+}
+
+.map-section-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #222222;
+    margin: 0 0 25px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #cccccc;
+}
+
+.google-map-wrapper {
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #cccccc;
+    background-color: #e5e3df; /* 地図のプレースホルダー背景色 */
+}
+
+.google-map-wrapper iframe {
+    display: block;
+}
+
+/* --- レスポンシブ対応 --- */
+@media (max-width: 992px) {
+    .shop-main-image {
+        height: 380px;
+    }
+    .about-grid-wrapper {
+        gap: 30px;
+    }
+    .company-table th,
+    .company-table td {
+        padding: 12px;
+        font-size: 14px;
+    }
+    .company-table th {
+        width: 130px;
+        min-width: 130px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-grid-wrapper {
+        grid-template-columns: 1fr; /* 縦並びに */
+        gap: 50px;
+    }
+    .shop-main-image {
+        height: 300px;
+    }
+    .company-table th {
+        width: 120px;
+        min-width: 120px;
+    }
+    .company-table td {
+        padding-left: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-main {
+        padding: 20px 0 50px 0;
+    }
+    .about-page-title {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+    .shop-main-image {
+        height: 200px;
+    }
+    .company-table tr {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;
+    }
+    .company-table th,
+    .company-table td {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .company-table th {
+        width: 100% !important;
+        min-width: 100% !important;
+        padding: 8px;
+        text-align: left;
+        padding-left: 15px;
+    }
+    .company-table td {
+        padding: 10px 5px;
+        border-bottom: 2px solid #e87a1e;
+    }
+    .map-section-title {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+}
