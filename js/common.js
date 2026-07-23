@@ -48,6 +48,13 @@ class CustomFooter extends HTMLElement {
             <a href="tel:019-681-4623">019-681-4623</a>
           </p>
           <p class="footer-copyright">&copy;2026 morijyobi All right reserved.</p>
+          
+          <!-- 今すぐお問い合わせボタン (丸型オレンジ) -->
+          <a href="tel:019-681-4623" class="footer-btn-contact-circle">
+            <span class="btn-text-line">今すぐ</span>
+            <span class="btn-text-line">お問い合わせ</span>
+            <span class="btn-arrow">&rarr;</span>
+          </a>
         </div>
       </footer>
     `;
