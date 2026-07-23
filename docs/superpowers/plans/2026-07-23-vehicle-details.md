@@ -1,28 +1,30 @@
-# 車両詳細画面 (VehicleDetails) 新規作成・VehicleList 削除 実装計画
+# 車両詳細画面 (VehicleDetails) 新規作成・VehicleList 削除・カードリンク化 実装計画
 
-**Goal:** 不要となった `VehicleList.html` を削除し、ご提示いただいた画像のデザインに沿って「車両詳細」ページ (`VehicleDetails.html`) を新規構築する。また、ヘッダーなどのナビゲーションリンクを更新する。
+**Goal:** 不要となった `VehicleList.html` を削除し、ご提示いただいた画像のデザインに沿って「車両詳細」ページ (`VehicleDetails.html`) を新規構築する。また、トップページの車種・料金カード全体をリンク化し、ナビゲーション全体を更新する。
 
-**Architecture:** ピュアHTMLとCSSによるレイアウト。車両スペック、料金表、オプション保証テーブルをテーブル要素またはCSS Gridで正確に再現し、レスポンシブ対応も実装する。
+**Architecture:** ピュアHTMLとCSSによるレイアウト。トップページの各車種カード `div.vehicle-card` を `a.vehicle-card` リンクに変更し、詳細ページへ遷移可能とする。車両詳細スペック、料金表、オプション保証テーブルをテーブル要素またはCSS Gridで正確に再現し、レスポンシブ対応も実装する。
 
 **Tech Stack:** Vanilla HTML5, CSS3
 
 ## Global Constraints
 - `html/VehicleList.html` は完全に削除する。
 - ナビゲーションヘッダーおよびトップ画面内の各種「車両・料金（車両一覧）」へのリンク先を `html/VehicleDetails.html` に変更する。
+- トップページの車種カード自体（枠全体）をクリック可能なリンク (`<a>`) に変更し、`VehicleDetails.html` に遷移するようにする。
 - 車両詳細のメイン画像やサムネイル画像には、既存のミニクーパーの画像 [slide1.png](file:///c:/Users/Kouta/Desktop/モリジョビ/WEBサイトチーム開発演習/web-team-development-exercise/images/top/slide1.png) を再利用する。「車内写真」のサムネイルはCSSでグレーのプレースホルダーボックスとして再現する。
 
 ---
 
-### Task 1: 既存ファイルの削除とナビゲーションの更新
+### Task 1: 既存ファイルの削除とナビゲーション・カードリンク化の更新
 
 **Files:**
 - Delete: `html/VehicleList.html`
 - Modify: `js/common.js`
 - Modify: `html/top.html`
+- Modify: `css/top.css`
 
 **Interfaces:**
 - Consumes: None
-- Produces: `VehicleList.html` の削除と、各ナビゲーションリンクの `VehicleDetails.html` への差し替え。
+- Produces: `VehicleList.html` の削除と、各ナビゲーション・トップページの車両カード全体のリンク化 (`html/VehicleDetails.html` への差し替え)。
 
 - [ ] **Step 1: `html/VehicleList.html` を削除する**
   PowerShell で `Remove-Item` を使用してファイルを削除する。
@@ -35,16 +37,41 @@
   <li class="nav-item"><a href="/html/VehicleDetails.html">車両・料金</a></li>
   ```
 
-- [ ] **Step 3: `html/top.html` の「車両一覧を見る」リンクを変更する**
-  140行目付近にあるウェルカムメッセージ内の「車両一覧を見る」や、カルーセルからのリンク先などを変更する。
-  ※ウェルカムメッセージブロックは前のタスクで削除されたため、カルーセルスライド等の `href="#"` 部分のうち必要な箇所、あるいはトップ画面内の他のリンクを確認して修正する。
-  （現在 `top.html` 内に `/html/VehicleList.html` が残っているか確認し、あれば `VehicleDetails.html` に書き換える。）
+- [ ] **Step 3: `html/top.html` の車両カード全体をリンクタグ `<a>` に変更する**
+  トップページの「車種・料金」グリッド内の4つの `.vehicle-card` を `div` から `a` タグに変更し、`href="VehicleDetails.html"` を指定する。また、中の `detail-link` は `a` から `span` に変更して入れ子構造を避ける。
 
-- [ ] **Step 4: コミットする**
+  対象マークアップ:
+  ```html
+  <div class="vehicles-grid">
+      <!-- カード 1 -->
+      <a href="VehicleDetails.html" class="vehicle-card">
+          <div class="card-image" style="background-image: url('../images/top/slide1.png');"></div>
+          <div class="card-line"></div>
+          <div class="card-content">
+              <h3 class="vehicle-name">MINI COOPER SE</h3>
+              <p class="vehicle-price">11,000<span class="currency">円〜</span></p>
+              <span class="detail-link">詳細を見る &gt;</span>
+          </div>
+      </a>
+      <!-- (カード2〜4も同様に a タグに変更する) -->
+  </div>
+  ```
+
+- [ ] **Step 4: `css/top.css` の車両カードスタイルにテキストリンク解除を追加する**
+  `css/top.css` 内の `.vehicle-card` に `text-decoration: none; color: inherit;` を追加する。
+  ```css
+  .vehicle-card {
+      ...
+      text-decoration: none;
+      color: inherit;
+  }
+  ```
+
+- [ ] **Step 5: コミットする**
   ```bash
   git rm html/VehicleList.html
-  git add js/common.js html/top.html
-  git commit -m "refactor: remove VehicleList.html and update navigation links to VehicleDetails.html"
+  git add js/common.js html/top.html css/top.css
+  git commit -m "refactor: remove VehicleList.html, make top vehicle cards fully clickable, and update navigation to VehicleDetails.html"
   ```
 
 ---
@@ -207,10 +234,10 @@
 
 **Interfaces:**
 - Consumes: Task 2 の HTML 構造
-- Produces: 画像デザインに基づく完璧なグリッド/テーブルデザイン、ボタンシャドウ、注意事項のリストスタイル、レスポンシブスタイル。
+- Produces: 画像デザインに基づくスペックテーブル、料金表、アクションボタン、レスポンシブデザイン。
 
 - [ ] **Step 1: `css/VehicleDetails.css` を新規作成し、基本スタイルを実装する**
-  （上記のCSSコードを記述する）
+  計画書に記述されたCSSコードを `css/VehicleDetails.css` に記述する。
 
 - [ ] **Step 2: コミットする**
   ```bash
