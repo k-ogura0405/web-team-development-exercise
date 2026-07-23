@@ -127,7 +127,7 @@
     display: block;
     width: 100%;
     height: 220px;
-    background-image: url('../images/top/banner_bg.png');
+    background-image: url('../images/top/draib.jpg');
     background-size: cover;
     background-position: center;
     border-radius: 8px;
@@ -567,4 +567,10 @@
     .vehicle-card .vehicle-price {
         font-size: 22px;
     }
+}
+
+.shoshinsha-mark img {
+    width: 120px;
+    height: auto;
+    display: block;
 }
