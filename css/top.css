@@ -412,3 +412,156 @@
         width: 80px;
     }
 }
+
+/* --- 車種・料金セクション --- */
+.vehicles-price-section {
+    width: 100%;
+    background-color: #fcfcfc;
+    padding: 60px 0;
+}
+
+.vehicles-price-section .section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+.vehicles-price-section .section-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #222222;
+    margin: 0 0 35px 0;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #222222;
+    letter-spacing: 1px;
+}
+
+.vehicles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    width: 100%;
+}
+
+.vehicle-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.vehicle-card .card-image {
+    width: 100%;
+    height: 280px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.vehicle-card .card-line {
+    width: 100%;
+    height: 4px;
+    background-color: #e87a1e; /* オレンジ */
+}
+
+.vehicle-card .card-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    flex-grow: 1;
+}
+
+.vehicle-card .vehicle-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #222222;
+    margin: 0 0 15px 0;
+    line-height: 1.3;
+}
+
+.vehicle-card .vehicle-price {
+    font-size: 28px;
+    font-weight: 800;
+    color: #e87a1e; /* オレンジ */
+    margin: 0 0 10px 0;
+    line-height: 1;
+}
+
+.vehicle-card .vehicle-price .currency {
+    font-size: 16px;
+    font-weight: bold;
+    color: #e87a1e;
+    margin-left: 2px;
+}
+
+.vehicle-card .detail-link {
+    align-self: flex-end;
+    font-size: 14px;
+    font-weight: bold;
+    color: #001a57; /* 紺色（ブランドカラー） */
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+    margin-top: auto; /* 下端に配置 */
+}
+
+.vehicle-card .detail-link:hover {
+    opacity: 0.8;
+}
+
+/* --- 車種・料金 レスポンシブ対応 --- */
+@media (max-width: 992px) {
+    .vehicles-grid {
+        gap: 30px;
+    }
+    .vehicle-card .card-image {
+        height: 240px;
+    }
+    .vehicle-card .vehicle-name {
+        font-size: 18px;
+    }
+    .vehicle-card .vehicle-price {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .vehicles-grid {
+        grid-template-columns: 1fr; /* 1列に */
+        gap: 30px;
+    }
+    .vehicle-card .card-image {
+        height: 260px;
+    }
+}
+
+@media (max-width: 480px) {
+    .vehicles-price-section {
+        padding: 40px 0;
+    }
+    .vehicles-price-section .section-title {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+    .vehicle-card .card-image {
+        height: 200px;
+    }
+    .vehicle-card .card-content {
+        padding: 16px;
+    }
+    .vehicle-card .vehicle-name {
+        font-size: 16px;
+    }
+    .vehicle-card .vehicle-price {
+        font-size: 22px;
+    }
+}
