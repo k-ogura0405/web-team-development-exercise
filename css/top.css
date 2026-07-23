@@ -1,0 +1,297 @@
+/* ==========================================
+   TOP画面 カルーセル＆バナー スタイル
+   ========================================== */
+
+.main-visual-section {
+    width: 100%;
+    background-color: #fcfcfc;
+    padding: 20px 0 40px 0;
+    overflow: hidden;
+}
+
+/* --- カルーセル --- */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.carousel-viewport {
+    width: 100%;
+    overflow: hidden;
+    padding: 10px 0;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    width: 100%;
+}
+
+.carousel-slide {
+    flex: 0 0 75%; /* スライド単体の幅 */
+    margin: 0 1.5%; /* スライド左右の隙間 (合計移動単位は 78%) */
+    height: 400px;
+    display: flex;
+    text-decoration: none;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.carousel-slide:hover {
+    transform: translateY(-2px);
+}
+
+/* スライド内のコンテンツレイアウト */
+.slide-text-content {
+    flex: 1;
+    background-color: #001a57; /* 深い紺色 */
+    color: #ffffff;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.slide-title {
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.slide-title .highlight {
+    color: #e87a1e; /* オレンジ */
+}
+
+.slide-title .orange-text {
+    color: #e87a1e;
+}
+
+.slide-description {
+    font-size: 16px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.slide-image {
+    flex: 1;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* テキストプレースホルダー用の枠 */
+.placeholder-text {
+    background-color: rgba(0, 26, 87, 0.05);
+    border-right: 1px solid #eeeeee;
+}
+
+/* ドットインジケーター */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: #cccccc;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.dot:hover {
+    transform: scale(1.2);
+}
+
+.dot.active {
+    background-color: #e87a1e; /* オレンジ */
+}
+
+/* --- バナー --- */
+.banner-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+.guide-banner {
+    display: block;
+    width: 100%;
+    height: 220px;
+    background-image: url('../images/top/banner_bg.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.guide-banner:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+}
+
+.banner-content-wrapper {
+    width: 100%;
+    height: 100%;
+    padding: 25px 40px;
+    display: flex;
+    align-items: center;
+}
+
+/* 吹き出しレイアウト */
+.banner-balloon {
+    background-color: #ffffff;
+    border-radius: 60px;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+/* 吹き出しのしっぽを擬似要素で作成 */
+.banner-balloon::after {
+    content: '';
+    position: absolute;
+    left: 60px;
+    bottom: -15px;
+    border-width: 15px 15px 0;
+    border-style: solid;
+    border-color: #ffffff transparent;
+    display: block;
+    width: 0;
+}
+
+.shoshinsha-mark {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wakaba-icon {
+    width: 100%;
+    height: 100%;
+}
+
+.banner-text {
+    color: #333333;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.banner-badge {
+    color: #39a935; /* 緑色 */
+    font-size: 22px;
+}
+
+.banner-main-text {
+    font-size: 24px;
+    color: #000000;
+}
+
+/* --- レスポンシブ対応 --- */
+@media (max-width: 992px) {
+    .carousel-slide {
+        flex: 0 0 85%;
+        margin: 0 1.5%; /* 移動単位は 88% */
+        height: 350px;
+    }
+    .slide-text-content {
+        padding: 30px;
+    }
+    .slide-title {
+        font-size: 24px;
+    }
+    .banner-balloon {
+        padding: 12px 30px;
+    }
+    .banner-text {
+        font-size: 18px;
+    }
+    .banner-main-text {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-slide {
+        flex-direction: column;
+        height: 450px;
+    }
+    .slide-text-content {
+        flex: 1.2;
+        padding: 20px;
+    }
+    .slide-image {
+        flex: 1;
+    }
+    .slide-title {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+    .slide-description {
+        font-size: 14px;
+    }
+    .guide-banner {
+        height: 180px;
+    }
+    .banner-content-wrapper {
+        padding: 15px 20px;
+    }
+    .banner-balloon {
+        padding: 10px 20px;
+        gap: 12px;
+    }
+    .shoshinsha-mark {
+        width: 36px;
+        height: 36px;
+    }
+    .banner-text {
+        font-size: 15px;
+    }
+    .banner-main-text {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-slide {
+        flex: 0 0 90%;
+        margin: 0 1%; /* 移動単位は 92% */
+        height: 400px;
+    }
+    .slide-text-content.placeholder-text {
+        display: none; /* テキスト無しのスライドは画像のみにする */
+    }
+    .carousel-slide.slide-2 .slide-image,
+    .carousel-slide.slide-3 .slide-image {
+        flex: 1;
+        height: 100%;
+    }
+    .guide-banner {
+        height: 140px;
+    }
+    .banner-balloon {
+        border-radius: 12px;
+        padding: 10px;
+    }
+    .banner-balloon::after {
+        display: none; /* スマホでは吹き出しのしっぽを消してスッキリさせる */
+    }
+}
