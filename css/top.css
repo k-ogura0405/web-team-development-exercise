@@ -150,37 +150,36 @@
     align-items: center;
 }
 
-/* 吹き出しレイアウト */
-.banner-balloon {
-    background-color: #ffffff;
-    border-radius: 60px;
-    padding: 15px 40px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+/* 吹き出しレイアウト (雲のもこもこ形状) */
+.banner-balloon-cloud {
     position: relative;
-}
-
-/* 吹き出しのしっぽを擬似要素で作成 */
-.banner-balloon::after {
-    content: '';
-    position: absolute;
-    left: 60px;
-    bottom: -15px;
-    border-width: 15px 15px 0;
-    border-style: solid;
-    border-color: #ffffff transparent;
-    display: block;
-    width: 0;
-}
-
-.shoshinsha-mark {
-    width: 48px;
-    height: 48px;
+    width: 440px;
+    height: 180px;
     display: flex;
     align-items: center;
     justify-content: center;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+}
+
+.balloon-bg-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.shoshinsha-mark {
+    position: absolute;
+    left: 10px;
+    top: -5px;
+    width: 54px;
+    height: 54px;
+    z-index: 3;
+    transform: rotate(-12deg);
+    /* 白フチと影をSVGに適用 */
+    filter: drop-shadow(0 0 0 3px #ffffff) drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 .wakaba-icon {
@@ -189,20 +188,79 @@
 }
 
 .banner-text {
+    position: relative;
+    z-index: 2; /* SVG背景の上に重ねる */
     color: #333333;
-    font-size: 20px;
-    font-weight: bold;
-    line-height: 1.4;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0 40px;
 }
 
-.banner-badge {
+.banner-text-top {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333333;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.banner-badge-green {
     color: #39a935; /* 緑色 */
-    font-size: 22px;
+    font-weight: 900;
+    margin-right: 4px;
 }
 
 .banner-main-text {
-    font-size: 24px;
+    font-size: 26px;
     color: #000000;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* 詳しくはこちらアロー */
+.banner-more {
+    position: absolute;
+    right: 50px;
+    bottom: 25px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    z-index: 2;
+}
+
+.more-text {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.more-arrow-line {
+    width: 150px;
+    height: 1px;
+    background-color: #ffffff;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.more-arrow-line::after {
+    content: '';
+    position: absolute;
+    right: 0px;
+    bottom: -1px;
+    width: 15px;
+    height: 1px;
+    background-color: #ffffff;
+    transform: rotate(-35deg);
+    transform-origin: right bottom;
 }
 
 /* --- レスポンシブ対応 --- */
@@ -218,14 +276,32 @@
     .slide-title {
         font-size: 24px;
     }
-    .banner-balloon {
-        padding: 12px 30px;
+    .banner-balloon-cloud {
+        width: 380px;
+        height: 155px;
+    }
+    .shoshinsha-mark {
+        width: 46px;
+        height: 46px;
+        left: 5px;
+        top: -8px;
     }
     .banner-text {
-        font-size: 18px;
+        padding: 0 30px;
+    }
+    .banner-text-top {
+        font-size: 20px;
+        margin-bottom: 6px;
     }
     .banner-main-text {
-        font-size: 20px;
+        font-size: 22px;
+    }
+    .banner-more {
+        right: 40px;
+        bottom: 20px;
+    }
+    .more-arrow-line {
+        width: 120px;
     }
 }
 
@@ -254,19 +330,36 @@
     .banner-content-wrapper {
         padding: 15px 20px;
     }
-    .banner-balloon {
-        padding: 10px 20px;
-        gap: 12px;
+    .banner-balloon-cloud {
+        width: 320px;
+        height: 130px;
     }
     .shoshinsha-mark {
-        width: 36px;
-        height: 36px;
+        width: 38px;
+        height: 38px;
+        left: 2px;
+        top: -6px;
     }
     .banner-text {
-        font-size: 15px;
+        padding: 0 20px;
+    }
+    .banner-text-top {
+        font-size: 17px;
+        margin-bottom: 4px;
     }
     .banner-main-text {
-        font-size: 17px;
+        font-size: 18px;
+    }
+    .banner-more {
+        right: 25px;
+        bottom: 15px;
+    }
+    .more-text {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+    .more-arrow-line {
+        width: 100px;
     }
 }
 
@@ -287,11 +380,35 @@
     .guide-banner {
         height: 140px;
     }
-    .banner-balloon {
-        border-radius: 12px;
-        padding: 10px;
+    .banner-balloon-cloud {
+        width: 250px;
+        height: 105px;
     }
-    .banner-balloon::after {
-        display: none; /* スマホでは吹き出しのしっぽを消してスッキリさせる */
+    .shoshinsha-mark {
+        width: 30px;
+        height: 30px;
+        left: 0;
+        top: -5px;
+    }
+    .banner-text {
+        padding: 0 15px;
+    }
+    .banner-text-top {
+        font-size: 13px;
+        margin-bottom: 2px;
+    }
+    .banner-main-text {
+        font-size: 14px;
+    }
+    .banner-more {
+        right: 15px;
+        bottom: 10px;
+    }
+    .more-text {
+        font-size: 12px;
+        margin-bottom: 3px;
+    }
+    .more-arrow-line {
+        width: 80px;
     }
 }
