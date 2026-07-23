@@ -3,6 +3,10 @@
    ========================================== */
 
 /* 全体レイアウト */
+html {
+  scroll-behavior: smooth;
+}
+
 * {
   box-sizing: border-box;
 }

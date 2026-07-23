@@ -22,7 +22,7 @@ class CustomHeader extends HTMLElement {
             <nav class="header-nav">
               <ul class="nav-list">
                 <li class="nav-item"><a href="/html/top.html">トップ</a></li>
-                <li class="nav-item"><a href="/html/VehicleDetails.html">車両・料金</a></li>
+                <li class="nav-item"><a href="/html/top.html#vehicles-price-section">車両・料金</a></li>
                 <li class="nav-item"><a href="/html/UserGuide.html">初めての方へ</a></li>
                 <li class="nav-item"><a href="/html/AboutUs.html">会社概要</a></li>
               </ul>
