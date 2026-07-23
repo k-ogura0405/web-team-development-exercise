@@ -66,20 +66,91 @@
             <div class="banner-container">
                 <a href="UserGuide.html" class="guide-banner">
                     <div class="banner-content-wrapper">
-                        <div class="banner-balloon">
+                        <!-- 雲のようなもこもこ吹き出し -->
+                        <div class="banner-balloon-cloud">
+                            <!-- 吹き出しの背景用のSVG（2つの楕円が重なった形状） -->
+                            <svg class="balloon-bg-svg" viewBox="0 0 440 180" preserveAspectRatio="none">
+                                <ellipse cx="150" cy="90" rx="140" ry="85" fill="white" />
+                                <ellipse cx="290" cy="90" rx="140" ry="85" fill="white" />
+                            </svg>
+                            
+                            <!-- 初心者マーク（吹き出しの左上に配置） -->
                             <div class="shoshinsha-mark">
                                 <svg viewBox="0 0 24 24" class="wakaba-icon">
                                     <path d="M12,2L4.5,9.5V14.5C4.5,18.5 12,22 12,22C12,22 19.5,18.5 19.5,14.5V9.5L12,2M12,4.83L17.5,10.33V14.17C17.5,16.5 13.88,19.22 12,20.1C10.12,19.22 6.5,16.5 6.5,14.17V10.33L12,4.83M12,6.24L7.91,10.33V13.88C7.91,15.18 9.87,17.27 12,18.5C14.13,17.27 16.09,15.18 16.09,13.88V10.33L12,6.24Z" fill="#39A935"/>
                                     <path d="M12,6.24V18.5C14.13,17.27 16.09,15.18 16.09,13.88V10.33L12,6.24Z" fill="#FFEB3B"/>
                                 </svg>
                             </div>
+                            
+                            <!-- 吹き出しのテキスト -->
                             <div class="banner-text">
-                                <span class="banner-badge">はじめて</span>の方へ！<br>
-                                <span class="banner-main-text">安心・安全なレンタカー</span>
+                                <div class="banner-text-top">
+                                    <span class="banner-badge-green">はじめて</span>の方へ！
+                                </div>
+                                <div class="banner-main-text">安心・安全なレンタカー</div>
                             </div>
+                        </div>
+                        
+                        <!-- 右下の「詳しくはこちら」アロー -->
+                        <div class="banner-more">
+                            <span class="more-text">詳しくはこちら</span>
+                            <span class="more-arrow-line"></span>
                         </div>
                     </div>
                 </a>
+            </div>
+        </section>
+
+        <!-- 車種・料金セクション -->
+        <section class="vehicles-price-section">
+            <div class="section-container">
+                <h2 class="section-title">車種・料金</h2>
+                
+                <div class="vehicles-grid">
+                    <!-- カード 1 -->
+                    <div class="vehicle-card">
+                        <div class="card-image" style="background-image: url('../images/top/slide1.png');"></div>
+                        <div class="card-line"></div>
+                        <div class="card-content">
+                            <h3 class="vehicle-name">MINI COOPER SE</h3>
+                            <p class="vehicle-price">11,000<span class="currency">円〜</span></p>
+                            <a href="VehicleDetails.html" class="detail-link">詳細を見る &gt;</a>
+                        </div>
+                    </div>
+                    
+                    <!-- カード 2 -->
+                    <div class="vehicle-card">
+                        <div class="card-image" style="background-image: url('../images/top/slide1.png');"></div>
+                        <div class="card-line"></div>
+                        <div class="card-content">
+                            <h3 class="vehicle-name">MINI COUNTRYMAN SE ALL4</h3>
+                            <p class="vehicle-price">16,200<span class="currency">円〜</span></p>
+                            <a href="VehicleDetails.html" class="detail-link">詳細を見る &gt;</a>
+                        </div>
+                    </div>
+                    
+                    <!-- カード 3 -->
+                    <div class="vehicle-card">
+                        <div class="card-image" style="background-image: url('../images/top/slide1.png');"></div>
+                        <div class="card-line"></div>
+                        <div class="card-content">
+                            <h3 class="vehicle-name">MINI COUNTRYMAN S ALL4</h3>
+                            <p class="vehicle-price">19,500<span class="currency">円〜</span></p>
+                            <a href="VehicleDetails.html" class="detail-link">詳細を見る &gt;</a>
+                        </div>
+                    </div>
+                    
+                    <!-- カード 4 -->
+                    <div class="vehicle-card">
+                        <div class="card-image" style="background-image: url('../images/top/slide1.png');"></div>
+                        <div class="card-line"></div>
+                        <div class="card-content">
+                            <h3 class="vehicle-name">MINI ACEMAN SE</h3>
+                            <p class="vehicle-price">12,300<span class="currency">円〜</span></p>
+                            <a href="VehicleDetails.html" class="detail-link">詳細を見る &gt;</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
