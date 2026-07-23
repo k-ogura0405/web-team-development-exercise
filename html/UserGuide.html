@@ -1,26 +1,228 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>初めての方へ | Eterno623 むつみ商会</title>
     <!-- 共通スタイルシートの読み込み -->
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/UserGuide.css">
     <!-- 共通JavaScriptの読み込み (Web Components用) -->
     <script src="../js/common.js" defer></script>
 </head>
+
 <body>
     <!-- 共通ヘッダーコンポーネント -->
     <custom-header></custom-header>
-    
-    <main>
-        <div style="max-width: 1200px; margin: 0 auto; padding: 80px 40px; text-align: center;">
-            <h1 style="font-size: 32px; color: #001a57; margin-bottom: 20px;">初めての方へ</h1>
-            <p style="font-size: 16px; color: #666666;">ここに初めてご利用いただく方向けの案内コンテンツが入ります。</p>
+
+    <main class="guide-main">
+        <div class="guide-container">
+            
+            <!-- セクション1: 初めてご利用の方へ (ステップ) -->
+            <section class="guide-steps-section">
+                <h1 class="guide-section-title">
+                    <span class="title-icon">🔰</span>初めてご利用の方へ
+                </h1>
+                
+                <h2 class="guide-subtitle">わかりやすい <span class="highlight-green">5つ</span> のステップでらくらくレンタル！</h2>
+                
+                <!-- ステップグリッド (上段3枚、下段2枚) -->
+                <div class="steps-flow-container">
+                    <div class="steps-row steps-row-top">
+                        <!-- STEP 1 -->
+                        <div class="step-card">
+                            <div class="step-badge">STEP <span class="num">1</span></div>
+                            <h3 class="step-card-title text-blue">お電話</h3>
+                            <p class="step-card-desc">ご利用日時やご希望をお伺いし、最適なプランをご案内します。</p>
+                        </div>
+                        
+                        <div class="flow-arrow">➔</div>
+                        
+                        <!-- STEP 2 -->
+                        <div class="step-card">
+                            <div class="step-badge">STEP <span class="num">2</span></div>
+                            <h3 class="step-card-title text-blue">ご来店・ご確認</h3>
+                            <p class="step-card-desc">予約内容を確認し、必要な手続きをご案内します。</p>
+                        </div>
+                        
+                        <div class="flow-arrow">➔</div>
+                        
+                        <!-- STEP 3 -->
+                        <div class="step-card">
+                            <div class="step-badge">STEP <span class="num">3</span></div>
+                            <h3 class="step-card-title text-blue">車両選択</h3>
+                            <p class="step-card-desc">ご希望に合った車両をご用意します。車両の状態もご確認いただけます。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="steps-row steps-row-bottom">
+                        <!-- STEP 4 -->
+                        <div class="step-card">
+                            <div class="step-badge">STEP <span class="num">4</span></div>
+                            <h3 class="step-card-title text-blue">ご出発</h3>
+                            <p class="step-card-desc">注意事項などの説明をさせていただき、安全に快適なカーライフをお楽しみください！</p>
+                        </div>
+                        
+                        <div class="flow-arrow">➔</div>
+                        
+                        <!-- STEP 5 -->
+                        <div class="step-card">
+                            <div class="step-badge">STEP <span class="num">5</span></div>
+                            <h3 class="step-card-title text-blue">ご返却</h3>
+                            <p class="step-card-desc">ご利用後は店舗までお車をご返却ください。延長があった場合はお支払いが発生いたします。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="guide-flow-summary">このような流れで <span class="highlight-green-bg">気軽</span> にレンタル可能！</h3>
+                
+                <!-- ボタンエリア -->
+                <div class="guide-actions">
+                    <a href="top.html#vehicles-price-section" class="guide-orange-btn">
+                        <span class="arrow">▶</span>車両一覧はこちら
+                    </a>
+                    <a href="tel:019-681-4623" class="guide-orange-btn">
+                        <span class="arrow">▶</span>お問い合わせはこちら
+                    </a>
+                </div>
+            </section>
+            
+            <!-- セクション2: 当日ご用意いただくもの -->
+            <section class="guide-prepare-section">
+                <h2 class="guide-section-title">
+                    <span class="title-icon icon-blue-card">💳</span>当日ご用意いただくもの
+                </h2>
+                
+                <div class="prepare-grid">
+                    <!-- 左: クレジットカードでお支払いの方 -->
+                    <div class="prepare-card">
+                        <div class="prepare-header">
+                            <span class="check-icon">✓</span>
+                            <h3 class="prepare-card-title">クレジットカードでお支払いの方</h3>
+                        </div>
+                        <ul class="prepare-list">
+                            <li>免許書</li>
+                            <li>クレジットカード</li>
+                        </ul>
+                        
+                        <!-- ダミーカードイラスト (CSS描画) -->
+                        <div class="cards-visual-container">
+                            <!-- ダミー免許証 -->
+                            <div class="dummy-license-card">
+                                <div class="license-top-line">運転免許証</div>
+                                <div class="license-photo-placeholder">顔写真</div>
+                                <div class="license-text-lines">
+                                    <div class="line"></div>
+                                    <div class="line"></div>
+                                    <div class="line"></div>
+                                </div>
+                            </div>
+                            <!-- ダミークレジットカード -->
+                            <div class="dummy-credit-card">
+                                <div class="card-logo">CREDIT CARD</div>
+                                <div class="card-chip"></div>
+                                <div class="card-number">•••• •••• •••• 1234</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 右: 現金でお支払いの方 -->
+                    <div class="prepare-card">
+                        <div class="prepare-header">
+                            <span class="check-icon">✓</span>
+                            <h3 class="prepare-card-title">現金でお支払いの方</h3>
+                        </div>
+                        <ul class="prepare-list">
+                            <li>免許書</li>
+                            <li>クレジットカード</li>
+                            <li class="small-text">現住所もしくは本人を確認できる書類<br>(健康保険証/マイナンバーカード/住民票/パスポート等)</li>
+                        </ul>
+                        
+                        <!-- ダミーカードイラスト (CSS描画) -->
+                        <div class="cards-visual-container">
+                            <!-- ダミー免許証 -->
+                            <div class="dummy-license-card">
+                                <div class="license-top-line">運転免許証</div>
+                                <div class="license-photo-placeholder">顔写真</div>
+                                <div class="license-text-lines">
+                                    <div class="line"></div>
+                                    <div class="line"></div>
+                                </div>
+                            </div>
+                            <!-- ダミーマイナンバーカード -->
+                            <div class="dummy-mynumber-card">
+                                <div class="mynumber-photo-placeholder">写真</div>
+                                <div class="mynumber-text-lines">
+                                    <div class="line"></div>
+                                    <div class="line"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- セクション3: よくある質問 -->
+            <section class="guide-faq-section">
+                <h2 class="guide-section-title">
+                    <span class="title-icon text-blue-q">?</span>よくある質問
+                </h2>
+                
+                <h3 class="faq-subtitle">ご利用条件</h3>
+                
+                <div class="faq-accordion-container">
+                    <!-- FAQ 1 -->
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            Q.一度に複数の車をレンタルするのは可能ですか？
+                            <span class="accordion-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer">
+                            A.複数予約も可能ですが、〇〇〇〇〇〇〇〇〇〇〇〇〇な場合は予約できない可能性もあります。
+                        </div>
+                    </details>
+                    
+                    <!-- FAQ 2 -->
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            Q.何日前から予約が可能ですか？
+                            <span class="accordion-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer">
+                            A.1ヶ月前から予約が可能です。
+                        </div>
+                    </details>
+                    
+                    <!-- FAQ 3 -->
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            Q.何日前から予約が可能ですか？
+                            <span class="accordion-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer">
+                            A.1ヶ月前から予約が可能です。
+                        </div>
+                    </details>
+                    
+                    <!-- FAQ 4 -->
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            Q.何日前から予約が可能ですか？
+                            <span class="accordion-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer">
+                            A.1ヶ月前から予約が可能です。
+                        </div>
+                    </details>
+                </div>
+            </section>
+            
         </div>
     </main>
 
     <!-- 共通フッターコンポーネント -->
     <custom-footer></custom-footer>
 </body>
+
 </html>
