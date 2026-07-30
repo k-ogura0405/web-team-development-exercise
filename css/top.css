@@ -79,6 +79,13 @@
     opacity: 0.9;
 }
 
+.noto-serif-jp {
+    font-family: "Noto Serif JP", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
 .slide-image {
     flex: 1;
     background-size: cover;
