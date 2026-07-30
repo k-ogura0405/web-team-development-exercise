@@ -50,13 +50,14 @@
     color: #2e7d32; /* 緑色 */
     position: relative;
     display: inline-block;
+    font-size: 27px;
 }
 
 .guide-subtitle .highlight-green::after {
     content: "";
     position: absolute;
     left: 0;
-    bottom: -2px;
+    bottom: 5px;
     width: 100%;
     height: 4px;
     background-color: #ffd54f; /* 黄色アンダーライン */
@@ -91,7 +92,7 @@
     width: 280px;
     position: relative;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
-    min-height: 180px;
+    min-height: 150px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -99,14 +100,14 @@
 
 .step-badge {
     position: absolute;
-    left: -1px;
+    left: -15px;
     top: -15px;
     background-color: #e87a1e; /* オレンジ */
     color: #ffffff;
     padding: 4px 14px;
     font-size: 13px;
     font-weight: bold;
-    border-radius: 20px 20px 20px 0;
+    border-radius: 20px 20px 20px 20px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
@@ -153,9 +154,10 @@
 
 .guide-flow-summary .highlight-green-bg {
     color: #2e7d32;
-    background: linear-gradient(transparent 60%, #c8e6c9 60%);
+    background: linear-gradient(transparent 60%, #edff4e 60%);
     padding: 0 4px;
     border-radius: 2px;
+    font-size: 30px;
 }
 
 /* オレンジボタン */
