@@ -144,6 +144,13 @@
     justify-content: center;
 }
 
+/* 上段(STEP3)と下段(STEP4)をつなぐ矢印。
+   PC/タブレットの3枚+2枚レイアウトでは不要なため、
+   スマホ表示で縦一列になった時だけ表示する */
+.flow-arrow-connector {
+    display: none;
+}
+
 .guide-flow-summary {
     font-size: 22px;
     font-weight: bold;
@@ -528,6 +535,11 @@
     .flow-arrow {
         transform: rotate(90deg); /* 縦並びなので矢印を下に向ける */
         margin: 5px 0;
+    }
+
+    /* STEP3→STEP4間の矢印はスマホ/タブレットの縦並び時のみ表示 */
+    .flow-arrow-connector {
+        display: flex;
     }
     
     .steps-row-bottom {

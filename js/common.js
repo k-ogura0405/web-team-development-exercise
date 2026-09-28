@@ -28,9 +28,52 @@ class CustomHeader extends HTMLElement {
               </ul>
             </nav>
           </div>
+
+          <!-- ハンバーガーメニュー トグルボタン (スマホ表示時のみ表示) -->
+          <button class="hamburger-toggle" type="button" aria-label="メニューを開く" aria-expanded="false">
+            <span class="hamburger-icon"><span></span><span></span><span></span></span>
+            <span class="hamburger-close">&times;</span>
+          </button>
+        </div>
+
+        <!-- モバイル用ドロップダウンナビゲーション -->
+        <div class="mobile-nav-panel">
+          <ul class="mobile-nav-list">
+            <li><a href="top.html">TOPページ</a></li>
+            <li><a href="top.html#vehicles-price-section">車種・料金</a></li>
+            <li><a href="UserGuide.html">初めての方へ</a></li>
+            <li><a href="AboutUs.html">会社概要</a></li>
+          </ul>
+          <div class="mobile-nav-contact">
+            <span class="mobile-contact-label">お問い合わせはこちらから</span>
+            <a href="tel:019-681-4623" class="mobile-contact-phone">
+              <svg class="phone-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+              019-681-4623
+            </a>
+          </div>
         </div>
       </header>
     `;
+
+    const headerEl = this.querySelector('.site-header');
+    const toggleBtn = this.querySelector('.hamburger-toggle');
+    const mobileLinks = this.querySelectorAll('.mobile-nav-panel a');
+
+    const closeMenu = () => {
+      headerEl.classList.remove('menu-open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = headerEl.classList.toggle('menu-open');
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
   }
 }
 customElements.define('custom-header', CustomHeader);

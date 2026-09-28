@@ -66,8 +66,9 @@
             <!-- セクション2: 料金体系 -->
             <section class="price-system-section">
                 <h2 class="details-section-title">料金体系</h2>
-                
-                <table class="price-table">
+
+                <!-- PC/タブレット表示用: 元のテーブルUI（768px超で表示） -->
+                <table class="price-table price-table-desktop">
                     <thead>
                         <tr>
                             <th>6 <span class="unit">時間以下</span></th>
@@ -87,13 +88,45 @@
                         </tr>
                     </tbody>
                 </table>
+
+                <!-- スマホ表示用: カードUI（768px以下で表示） -->
+                <div class="price-cards-mobile">
+                    <!-- 6/12/24時間以下 (3枚グリッド) -->
+                    <div class="price-cards-row price-cards-row-3">
+                        <div class="price-card">
+                            <div class="price-card-header">6<span class="unit">時間以下</span></div>
+                            <div class="price-card-body">11,000円</div>
+                        </div>
+                        <div class="price-card">
+                            <div class="price-card-header">12<span class="unit">時間以下</span></div>
+                            <div class="price-card-body">13,200円</div>
+                        </div>
+                        <div class="price-card">
+                            <div class="price-card-header">24<span class="unit">時間以下</span></div>
+                            <div class="price-card-body">16,500円</div>
+                        </div>
+                    </div>
+
+                    <!-- 24時間以降 (2枚グリッド) -->
+                    <div class="price-cards-row price-cards-row-2">
+                        <div class="price-card">
+                            <div class="price-card-header">24<span class="unit">時間以降</span><span class="sub-unit">(1日ごと)</span></div>
+                            <div class="price-card-body">12,100円</div>
+                        </div>
+                        <div class="price-card">
+                            <div class="price-card-header">24<span class="unit">時間以降</span><span class="sub-unit">(1時間ごと)</span></div>
+                            <div class="price-card-body">2,530円</div>
+                        </div>
+                    </div>
+                </div>
             </section>
             
             <!-- セクション3: オプション保証 -->
             <section class="option-insurance-section">
                 <h2 class="details-section-title">オプション保証</h2>
-                
-                <table class="option-table">
+
+                <!-- PC/タブレット表示用: 元のテーブルUI（768px超で表示） -->
+                <table class="option-table option-table-desktop">
                     <thead>
                         <tr>
                             <th class="col-half">免責保証料</th>
@@ -111,6 +144,20 @@
                         </tr>
                     </tbody>
                 </table>
+
+                <!-- スマホ表示用: カードUI（768px以下で表示） -->
+                <div class="option-cards-wrapper">
+                    <div class="option-card">
+                        <div class="option-card-header">免責保証料</div>
+                        <div class="option-card-price">2,200円 / 24h</div>
+                        <p class="option-card-desc">保険が適用される事故の場合、自己負担額のお支払いが免除されることがあります。<br>詳しくはページ下の注意事項をご覧ください。</p>
+                    </div>
+                    <div class="option-card">
+                        <div class="option-card-header">フルカバー補償</div>
+                        <div class="option-card-price">免責保証料+2,200円 / 24h</div>
+                        <p class="option-card-desc">自己負担額の免除に加え、ノンオペレーションチャージ(NOC)のお支払いが免除されます。<br>詳しくはページ下の注意事項をご覧ください。</p>
+                    </div>
+                </div>
             </section>
             
             <!-- セクション4: ボタンエリア -->

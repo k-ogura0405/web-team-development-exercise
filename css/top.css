@@ -2,6 +2,41 @@
    TOP画面 カルーセル＆バナー スタイル
    ========================================== */
 
+/* ==========================================
+   ★初心者マークのサイズ・位置の調整はここだけ触ればOK★
+   --mark-size : マークの大きさ（数字を大きくすると大きくなる）
+   --mark-left : 吹き出しの左端からの位置（大きくすると右へ／マイナスで左へ）
+   --mark-top  : 吹き出しの上端からの位置（大きくすると下へ／マイナスで上へ）
+   画面幅ごとに値を変えられます（下のメディアクエリ側で上書き）
+   ========================================== */
+:root {
+    /* PC (993px以上) */
+    --mark-size: 120px;
+    --mark-left: 0px;
+    --mark-top: -20px;
+}
+@media (max-width: 992px) {
+    :root { /* タブレット (769〜992px) */
+        --mark-size: 110px;
+        --mark-left: -2px;
+        --mark-top: -18px;
+    }
+}
+@media (max-width: 768px) {
+    :root { /* スマホ大 (481〜768px) */
+        --mark-size: 85px;
+        --mark-left: -2px;
+        --mark-top: -14px;
+    }
+}
+@media (max-width: 480px) {
+    :root { /* スマホ小 (480px以下) */
+        --mark-size: 70px;
+        --mark-left: -2px;
+        --mark-top: -10px;
+    }
+}
+
 .main-visual-section {
     width: 100%;
     background-color: #fcfcfc;
@@ -181,10 +216,10 @@
 
 .shoshinsha-mark {
     position: absolute;
-    left: 10px;
-    top: -5px;
-    width: 54px;
-    height: 54px;
+    left: var(--mark-left);
+    top: var(--mark-top);
+    width: var(--mark-size);
+    height: var(--mark-size);
     z-index: 3;
     transform: rotate(-12deg);
     /* 白フチと影をSVGに適用 */
@@ -289,12 +324,6 @@
         width: 380px;
         height: 155px;
     }
-    .shoshinsha-mark {
-        width: 46px;
-        height: 46px;
-        left: 5px;
-        top: -8px;
-    }
     .banner-text {
         padding: 0 30px;
     }
@@ -343,12 +372,6 @@
         width: 320px;
         height: 130px;
     }
-    .shoshinsha-mark {
-        width: 38px;
-        height: 38px;
-        left: 2px;
-        top: -6px;
-    }
     .banner-text {
         padding: 0 20px;
     }
@@ -392,12 +415,6 @@
     .banner-balloon-cloud {
         width: 250px;
         height: 105px;
-    }
-    .shoshinsha-mark {
-        width: 30px;
-        height: 30px;
-        left: 0;
-        top: -5px;
     }
     .banner-text {
         padding: 0 15px;
@@ -578,7 +595,8 @@
 }
 
 .shoshinsha-mark img {
-    width: 120px;
-    height: auto;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     display: block;
 }
