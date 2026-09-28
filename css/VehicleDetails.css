@@ -143,6 +143,7 @@
     margin-bottom: 50px;
 }
 
+/* PC/タブレット用: 元のテーブルUI */
 .price-table {
     width: 100%;
     border-collapse: collapse;
@@ -187,11 +188,84 @@
     color: #111111;
 }
 
+/* スマホ用カードUIは通常時は非表示（768px以下でのみ表示） */
+.price-cards-mobile {
+    display: none;
+}
+
+/* 料金カードグリッド (テーブルの代わりにカードで組む。
+   列数が固定なので、テーブルのように横スクロールさせず
+   スマホでも同じ列数のまま自然に縮小して収まる) */
+.price-cards-row {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.price-cards-row:last-child {
+    margin-bottom: 0;
+}
+
+.price-cards-row-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.price-cards-row-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.price-card {
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #cccccc;
+    display: flex;
+    flex-direction: column;
+}
+
+.price-card-header {
+    background-color: #001a57; /* 深い紺色 */
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.4;
+    text-align: center;
+    padding: 14px 8px;
+}
+
+.price-card-header .unit {
+    font-size: 13px;
+    font-weight: normal;
+    margin-left: 2px;
+}
+
+.price-card-header .sub-unit {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    opacity: 0.9;
+    margin-top: 2px;
+}
+
+.price-card-body {
+    background-color: #ffffff;
+    color: #111111;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    padding: 18px 8px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 /* --- 3. オプション保証セクション --- */
 .option-insurance-section {
     margin-bottom: 50px;
 }
 
+/* PC/タブレット用: 元のテーブルUI */
 .option-table {
     width: 100%;
     border-collapse: collapse;
@@ -235,6 +309,51 @@
     text-align: left;
     vertical-align: top;
     padding: 20px 25px;
+}
+
+/* スマホ用カードUIは通常時は非表示（768px以下でのみ grid 表示にする） */
+.option-cards-wrapper {
+    display: none;
+    gap: 20px;
+}
+
+.option-card {
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #cccccc;
+    display: flex;
+    flex-direction: column;
+}
+
+.option-card-header {
+    background-color: #001a57; /* 紺色 */
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    padding: 15px 20px;
+}
+
+.option-card-price {
+    background-color: #ffffff;
+    color: #111111;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    padding: 18px 20px;
+    border-bottom: 1px solid #cccccc;
+}
+
+.option-card-desc {
+    background-color: #ffffff;
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+    padding: 20px 25px;
+    margin: 0;
+    flex: 1;
 }
 
 /* --- 4. ボタンエリア --- */
@@ -334,6 +453,22 @@
     .price-table td {
         font-size: 16px;
     }
+    .price-card-header {
+        font-size: 14px;
+        padding: 12px 6px;
+    }
+    .price-card-body {
+        font-size: 17px;
+        padding: 14px 6px;
+    }
+    .option-card-header {
+        font-size: 16px;
+        padding: 13px 16px;
+    }
+    .option-card-price {
+        font-size: 16px;
+        padding: 16px;
+    }
 }
 
 @media (max-width: 768px) {
@@ -350,19 +485,18 @@
     .interior-thumb {
         font-size: 16px;
     }
-    .price-table {
-        display: block;
-        overflow-x: auto; /* テーブル横スクロール対応 */
-        white-space: nowrap;
+    /* 768px以下: PC版テーブルを隠してスマホ版カードに切り替え */
+    .price-table-desktop,
+    .option-table-desktop {
+        display: none;
     }
-    .option-table {
+    .price-cards-mobile {
         display: block;
-        overflow-x: auto;
-        white-space: nowrap;
     }
-    .option-table .desc-row td {
-        white-space: normal; /* 説明文は改行を有効に */
-        min-width: 250px;
+    /* スマホでもオプション保証カードは縦積みにする */
+    .option-cards-wrapper {
+        display: grid;
+        grid-template-columns: 1fr;
     }
     .actions-area {
         flex-direction: column; /* ボタンを縦並び */
@@ -406,5 +540,34 @@
     .notes-list li {
         font-size: 13px;
         line-height: 1.6;
+    }
+    .price-cards-row {
+        gap: 6px;
+    }
+    .price-card-header {
+        font-size: 11px;
+        padding: 10px 3px;
+    }
+    .price-card-header .unit {
+        font-size: 10px;
+    }
+    .price-card-header .sub-unit {
+        font-size: 9px;
+    }
+    .price-card-body {
+        font-size: 14px;
+        padding: 12px 3px;
+    }
+    .option-card-header {
+        font-size: 15px;
+        padding: 12px 15px;
+    }
+    .option-card-price {
+        font-size: 15px;
+        padding: 14px;
+    }
+    .option-card-desc {
+        font-size: 12px;
+        padding: 15px 18px;
     }
 }
