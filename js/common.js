@@ -1,10 +1,14 @@
 class CustomHeader extends HTMLElement {
   connectedCallback() {
+    const isHtmlDir = window.location.pathname.includes('/html/');
+    const rootPath = isHtmlDir ? '../' : './';
+    const htmlPath = isHtmlDir ? './' : 'html/';
+
     this.innerHTML = `
       <header class="site-header">
         <div class="header-container">
           <div class="header-left">
-            <a href="index.html" class="logo-link">
+            <a href="${rootPath}index.html" class="logo-link">
               <span class="logo-en">Eterno623</span>
               <span class="logo-ja">むつみ商会</span>
             </a>
@@ -21,10 +25,10 @@ class CustomHeader extends HTMLElement {
             </div>
             <nav class="header-nav">
               <ul class="nav-list">
-                <li class="nav-item"><a href="index.html">トップ</a></li>
-                <li class="nav-item"><a href="index.html#vehicles-price-section">車種・料金</a></li>
-                <li class="nav-item"><a href="UserGuide.html">初めての方へ</a></li>
-                <li class="nav-item"><a href="AboutUs.html">会社概要</a></li>
+                <li class="nav-item"><a href="${rootPath}index.html">トップ</a></li>
+                <li class="nav-item"><a href="${rootPath}index.html#vehicles-price-section">車種・料金</a></li>
+                <li class="nav-item"><a href="${htmlPath}UserGuide.html">初めての方へ</a></li>
+                <li class="nav-item"><a href="${htmlPath}AboutUs.html">会社概要</a></li>
               </ul>
             </nav>
           </div>
@@ -39,10 +43,10 @@ class CustomHeader extends HTMLElement {
         <!-- モバイル用ドロップダウンナビゲーション -->
         <div class="mobile-nav-panel">
           <ul class="mobile-nav-list">
-            <li><a href="index.html">TOPページ</a></li>
-            <li><a href="index.html#vehicles-price-section">車種・料金</a></li>
-            <li><a href="UserGuide.html">初めての方へ</a></li>
-            <li><a href="AboutUs.html">会社概要</a></li>
+            <li><a href="${rootPath}index.html">TOPページ</a></li>
+            <li><a href="${rootPath}index.html#vehicles-price-section">車種・料金</a></li>
+            <li><a href="${htmlPath}UserGuide.html">初めての方へ</a></li>
+            <li><a href="${htmlPath}AboutUs.html">会社概要</a></li>
           </ul>
           <div class="mobile-nav-contact">
             <span class="mobile-contact-label">お問い合わせはこちらから</span>
