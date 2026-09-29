@@ -4,7 +4,7 @@ class CustomHeader extends HTMLElement {
       <header class="site-header">
         <div class="header-container">
           <div class="header-left">
-            <a href="top.html" class="logo-link">
+            <a href="index.html" class="logo-link">
               <span class="logo-en">Eterno623</span>
               <span class="logo-ja">むつみ商会</span>
             </a>
@@ -21,8 +21,8 @@ class CustomHeader extends HTMLElement {
             </div>
             <nav class="header-nav">
               <ul class="nav-list">
-                <li class="nav-item"><a href="top.html">トップ</a></li>
-                <li class="nav-item"><a href="top.html#vehicles-price-section">車種・料金</a></li>
+                <li class="nav-item"><a href="index.html">トップ</a></li>
+                <li class="nav-item"><a href="index.html#vehicles-price-section">車種・料金</a></li>
                 <li class="nav-item"><a href="UserGuide.html">初めての方へ</a></li>
                 <li class="nav-item"><a href="AboutUs.html">会社概要</a></li>
               </ul>
@@ -39,8 +39,8 @@ class CustomHeader extends HTMLElement {
         <!-- モバイル用ドロップダウンナビゲーション -->
         <div class="mobile-nav-panel">
           <ul class="mobile-nav-list">
-            <li><a href="top.html">TOPページ</a></li>
-            <li><a href="top.html#vehicles-price-section">車種・料金</a></li>
+            <li><a href="index.html">TOPページ</a></li>
+            <li><a href="index.html#vehicles-price-section">車種・料金</a></li>
             <li><a href="UserGuide.html">初めての方へ</a></li>
             <li><a href="AboutUs.html">会社概要</a></li>
           </ul>
