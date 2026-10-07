@@ -571,3 +571,32 @@
         padding: 15px 18px;
     }
 }
+
+/* ==========================================
+   画像切り替え機能用の追加スタイル
+   ========================================== */
+
+.main-image-box {
+    cursor: grab;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-image-box:active {
+    cursor: grabbing;
+}
+
+/* 車内写真(画像未設定)選択時のプレースホルダー表示 */
+.main-image-box.is-placeholder {
+    background-color: #999999;
+    color: #111111;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* 選択中のサムネイルを枠線で強調 */
+.thumb-item.active {
+    border: 2px solid #e87a1e;
+}s

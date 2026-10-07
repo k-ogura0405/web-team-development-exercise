@@ -25,16 +25,16 @@
                 
                 <div class="details-grid-wrapper">
                     <!-- 左側: 画像エリア -->
-                    <div class="details-images-area">
-                        <div class="main-image-box" style="background-image: url('../images/top/car.jpg');"></div>
-                        <div class="thumbnail-list">
-                            <div class="thumb-item" style="background-image: url('../images/top/car.jpg');"></div>
-                            <div class="thumb-item interior-thumb">
-                                <span>車内写真</span>
-                            </div>
-                            <div class="thumb-item" style="background-image: url('../images/top/car.jpg');"></div>
+                <div class="details-images-area">
+                    <div class="main-image-box" id="mainImageBox" style="background-image: url('../images/top/car.jpg');"></div>
+                    <div class="thumbnail-list" id="thumbnailList">
+                        <div class="thumb-item active" data-img="../images/top/car.jpg" style="background-image: url('../images/top/car.jpg');"></div>
+                        <div class="thumb-item interior-thumb" data-type="interior">
+                            <span>車内写真</span>
                         </div>
+                        <div class="thumb-item" data-img="../images/top/car.jpg" style="background-image: url('../images/top/car.jpg');"></div>
                     </div>
+                </div>
                     
                     <!-- 右側: スペックテーブル -->
                     <div class="details-spec-area">
@@ -165,12 +165,12 @@
                 <a href="../index.html#vehicles-price-section" class="orange-action-btn btn-list">
                     <span class="arrow-icon">▶</span>車両一覧はこちら
                 </a>
-                <a href="tel:019-681-4623" class="orange-action-btn btn-contact">
+                <a href="Contact.html" class="orange-action-btn btn-contact">
                     <span class="arrow-icon">▶</span>お問い合わせはこちら
                 </a>
             </div>
             
-            <!-- セクション5: 注意事項 -->
+            <!-- セクション5: 注意事項 -->  
             <section class="notes-section">
                 <h2 class="details-section-title">注意事項</h2>
                 <ul class="notes-list">
@@ -190,5 +190,6 @@
     <!-- 共通フッターコンポーネント -->
     <custom-footer></custom-footer>
 </body>
+<script src="../js/vehicleDetail.js" defer></script>
 
 </html>

@@ -23,56 +23,58 @@
         <!-- メインビジュアル＆カルーセルセクション -->
         <section class="main-visual-section">
             <!-- カルーセル -->
-            <div class="carousel-container">
-                <div class="carousel-viewport">
-                    <div class="carousel-track">
-                        <!-- スライド 1 (テキスト＋画像) -->
-                        <a href="#" class="carousel-slide slide-1">
-                            <div class="slide-text-content noto-serif-jp">
-                                <h2 class="slide-title">
-                                    <span class="highlight">岩手の街を、</span><br>
-                                    <span class="orange-text">もっと便利に。</span><br>
-                                    むつみ商会のレンタカー
-                                </h2>
-                                <p class="slide-description">観光に、ビジネスに、日常の足に。<br>あなたの"行きたい"を全力でサポート</p>
-                            </div>
-                            <div class="slide-image" style="background-image: url('images/top/car.jpg');"></div>
-                        </a>
-                        
-                        <!-- スライド 2 (テキストスペース確保) -->
-                        <a href="#" class="carousel-slide slide-1">
-                            <div class="slide-text-content noto-serif-jp">
-                                <h2 class="slide-title">
-                                    むつみ商会のレンタカーで<br>
-                                    <span class="orange-text">あなたの旅を特別に。</span><br>
-                                </h2>
-                                <p class="slide-description">自慢のレンタカーを使用していただき、<br>皆様の旅を特別なものにしていただきたいです。</p>
-                            </div>
-                            <div class="slide-image" style="background-image: url('images/top/car.jpg');"></div>
-                        </a>
-                        
-                        <!-- スライド 3 (テキストスペース確保) -->
-                        <a href="#" class="carousel-slide slide-1">
-                            <div class="slide-text-content noto-serif-jp">
-                                <h2 class="slide-title">
-                                    岩手のドライブスポットを<br>
-                                    <span class="highlight">むつみ商会のレンタカーと共に。</span>
-                                    
-                                </h2>
-                                <p class="slide-description">ドライブスポットの観光にも<br>むつみのレンタカー</p>
-                            </div>
-                            <div class="slide-image" style="background-image: url('images/top/car.jpg');"></div>
-                        </a>
-                    </div>
+<div class="carousel-container">
+    <!-- ✅ 追加: PC/タブレット用の左右矢印ボタン -->
+    <button type="button" class="carousel-arrow carousel-arrow-prev" aria-label="前のスライド">‹</button>
+    <button type="button" class="carousel-arrow carousel-arrow-next" aria-label="次のスライド">›</button>
+
+    <div class="carousel-viewport">
+        <div class="carousel-track">
+            <!-- スライド 1〜3(変更なし、元のまま) -->
+            <a href="#" class="carousel-slide slide-1">
+                <div class="slide-text-content noto-serif-jp">
+                    <h2 class="slide-title">
+                        <span class="highlight">岩手の街を、</span><br>
+                        <span class="orange-text">もっと便利に。</span><br>
+                        むつみ商会のレンタカー
+                    </h2>
+                    <p class="slide-description">観光に、ビジネスに、日常の足に。<br>あなたの"行きたい"を全力でサポート</p>
                 </div>
-                
-                <!-- インジケータードット -->
-                <div class="carousel-dots">
-                    <span class="dot active" data-slide="0"></span>
-                    <span class="dot" data-slide="1"></span>
-                    <span class="dot" data-slide="2"></span>
+                <div class="slide-image" style="background-image: url('images/top/car.jpg');"></div>
+            </a>
+
+            <a href="#" class="carousel-slide slide-1">
+                <div class="slide-text-content noto-serif-jp">
+                    <h2 class="slide-title">
+                        むつみ商会のレンタカーで<br>
+                        <span class="orange-text">あなたの旅を特別に。</span><br>
+                    </h2>
+                    <p class="slide-description">自慢のレンタカーを使用していただき、<br>皆様の旅を特別なものにしていただきたいです。</p>
                 </div>
-            </div>
+                <div class="slide-image" style="background-image: url('images/top/car.jpg');"></div>
+            </a>
+
+            <a href="#" class="carousel-slide slide-1">
+                <div class="slide-text-content noto-serif-jp">
+                    <h2 class="slide-title">
+                        岩手のドライブスポットを<br>
+                        <span class="highlight">むつみ商会のレンタカーと共に。</span>
+
+                    </h2>
+                    <p class="slide-description">ドライブスポットの観光にも<br>むつみのレンタカー</p>
+                </div>
+                <div class="slide-image" style="background-image: url('images/top/car.jpg');"></div>
+            </a>
+        </div>
+    </div>
+
+    <!-- インジケータードット -->
+    <div class="carousel-dots">
+        <span class="dot active" data-slide="0"></span>
+        <span class="dot" data-slide="1"></span>
+        <span class="dot" data-slide="2"></span>
+    </div>
+</div>
 
             <!-- 初めての方へバナー -->
             <div class="banner-container">
