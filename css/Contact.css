@@ -1,0 +1,111 @@
+.contact-main {
+    width: 100%;
+    background-color: #fcfcfc;
+    padding: 40px 0 80px 0;
+    color: #333333;
+}
+
+.contact-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+.contact-page-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #222222;
+    margin: 0 0 30px 0;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #222222;
+    letter-spacing: 1px;
+}
+
+.contact-info-box {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 35px 40px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.contact-info-phone-label {
+    font-size: 15px;
+    color: #555555;
+    margin: 0 0 10px 0;
+}
+
+.contact-info-phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 20px 0;
+}
+
+.contact-info-phone .phone-icon {
+    width: 26px;
+    height: 26px;
+    fill: #e87a1e;
+}
+
+.contact-info-phone a {
+    color: #001a57;
+    text-decoration: none;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.contact-info-phone a:hover {
+    opacity: 0.8;
+}
+
+.contact-info-address {
+    font-size: 15px;
+    color: #333333;
+    margin: 0 0 8px 0;
+}
+
+.contact-info-hours {
+    font-size: 14px;
+    color: #666666;
+    margin: 0;
+}
+
+.contact-map-wrapper {
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #cccccc;
+    background-color: #e5e3df;
+}
+
+.contact-map-wrapper iframe {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .contact-info-box {
+        padding: 25px 20px;
+    }
+    .contact-info-phone a {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-main {
+        padding: 20px 0 50px 0;
+    }
+    .contact-page-title {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+    .contact-info-phone a {
+        font-size: 22px;
+    }
+}

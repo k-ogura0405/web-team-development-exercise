@@ -622,3 +622,52 @@
         padding: 15px;
     }
 }
+
+/* ==========================================
+   アイコン画像化・実写真カード用の追加スタイル
+   ========================================== */
+
+.title-icon-img {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none; /* icon-blue-cardの丸背景を打ち消す */
+    border-radius: 0;
+}
+
+.title-icon-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 初心者マーク側(丸背景なし・普通サイズ) */
+.guide-steps-section .title-icon-img {
+    width: 40px;
+    height: 40px;
+}
+
+/* 当日ご用意いただくもの側(元の丸背景サイズに合わせる) */
+.title-icon.icon-blue-card.title-icon-img {
+    width: 44px;
+    height: 44px;
+    background: none;
+    border-radius: 0;
+}
+
+/* 実写真カード(クレジットカード・免許証) */
+.real-card-img {
+    width: 160px;
+    height: 98px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+}
+
+@media (max-width: 480px) {
+    .real-card-img {
+        width: 140px;
+        height: 86px;
+    }
+}

@@ -2,6 +2,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const track = document.querySelector('.carousel-track');
     const dots = document.querySelectorAll('.dot');
     const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+    const prevBtn = document.querySelector('.carousel-arrow-prev');
+    const nextBtn = document.querySelector('.carousel-arrow-next');
 
     if (!track || slides.length === 0) return;
 
@@ -21,16 +23,14 @@ document.addEventListener('DOMContentLoaded', () => {
     let isTransitioning = false;
     let shouldResetAfterTransition = false;
 
-    // スライド移動量の計算用定数
-    // 画面サイズに応じた移動量と初期オフセットを設定
     function getCarouselParams() {
         const width = window.innerWidth;
         if (width > 992) {
-            return { slideWidthRatio: 78, initialOffset: 11 }; // 75% + 1.5%*2, offset 11%
+            return { slideWidthRatio: 78, initialOffset: 11 };
         } else if (width > 480) {
-            return { slideWidthRatio: 88, initialOffset: 6 };  // 85% + 1.5%*2, offset 6%
+            return { slideWidthRatio: 88, initialOffset: 6 };
         } else {
-            return { slideWidthRatio: 92, initialOffset: 4 };  // 90% + 1%*2, offset 4%
+            return { slideWidthRatio: 92, initialOffset: 4 };
         }
     }
 
@@ -40,10 +40,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function updateCarousel(displayIndex, animate = true) {
+    function getOffsetPercent(displayIndex) {
         const params = getCarouselParams();
-        const offset = params.initialOffset - (displayIndex * params.slideWidthRatio);
+        return params.initialOffset - (displayIndex * params.slideWidthRatio);
+    }
 
+    function updateCarousel(displayIndex, animate = true) {
+        const offset = getOffsetPercent(displayIndex);
         track.style.transition = animate ? 'transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1)' : 'none';
         track.style.transform = `translateX(${offset}%)`;
         updateDots();
@@ -75,14 +78,37 @@ document.addEventListener('DOMContentLoaded', () => {
         updateCarousel(currentDisplayIndex, true);
     }
 
+    // 前のスライドへ戻る処理(✅ 矢印ボタン・スワイプ両方で使用)
+    function goToPrev() {
+        if (isTransitioning) return;
+
+        isTransitioning = true;
+        const prevIndex = (currentIndex - 1 + realSlidesCount) % realSlidesCount;
+        currentIndex = prevIndex;
+
+        if (prevIndex === realSlidesCount - 1 && currentDisplayIndex === 1) {
+            currentDisplayIndex = 0;
+            shouldResetAfterTransition = true;
+        } else {
+            currentDisplayIndex = prevIndex + 1;
+            shouldResetAfterTransition = false;
+        }
+
+        updateCarousel(currentDisplayIndex, true);
+    }
+
     function startAutoPlay() {
         autoPlayInterval = setInterval(() => {
             goToNext();
         }, 5000);
     }
 
-    function resetAutoPlay() {
+    function stopAutoPlay() {
         clearInterval(autoPlayInterval);
+    }
+
+    function resetAutoPlay() {
+        stopAutoPlay();
         startAutoPlay();
     }
 
@@ -111,9 +137,81 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // ✅ 追加: PC/タブレット用の矢印ボタン操作
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            goToPrev();
+            resetAutoPlay();
+        });
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            goToNext();
+            resetAutoPlay();
+        });
+    }
+
     // 画面リサイズ時に位置を再計算して再調整
     window.addEventListener('resize', () => {
-        updateCarousel(currentDisplayIndex);
+        updateCarousel(currentDisplayIndex, false);
+    });
+
+    // ==========================================
+    // ✅ タッチ操作(スマホ・タブレット)のみ残す。
+    //    マウスのドラッグ操作はPCで誤作動しやすいため廃止し、
+    //    PCは上の矢印ボタンで操作する。
+    // ==========================================
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragCurrentX = 0;
+    let dragStartOffsetPercent = 0;
+
+    function onDragStart(clientX) {
+        if (isTransitioning) return;
+        isDragging = true;
+        dragStartX = clientX;
+        dragCurrentX = clientX;
+        dragStartOffsetPercent = getOffsetPercent(currentDisplayIndex);
+        stopAutoPlay();
+        track.style.transition = 'none';
+    }
+
+    function onDragMove(clientX) {
+        if (!isDragging) return;
+        dragCurrentX = clientX;
+        const deltaPx = dragCurrentX - dragStartX;
+        const trackWidthPx = track.getBoundingClientRect().width;
+        const deltaPercent = (deltaPx / trackWidthPx) * 100;
+        track.style.transform = `translateX(${dragStartOffsetPercent + deltaPercent}%)`;
+    }
+
+    function onDragEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+
+        const deltaPx = dragCurrentX - dragStartX;
+        const threshold = 50;
+
+        if (deltaPx <= -threshold) {
+            goToNext();
+        } else if (deltaPx >= threshold) {
+            goToPrev();
+        } else {
+            updateCarousel(currentDisplayIndex, true);
+        }
+
+        resetAutoPlay();
+        dragStartX = dragCurrentX;
+    }
+
+    track.addEventListener('touchstart', (e) => {
+        onDragStart(e.touches[0].clientX);
+    }, { passive: true });
+    track.addEventListener('touchmove', (e) => {
+        onDragMove(e.touches[0].clientX);
+    }, { passive: true });
+    track.addEventListener('touchend', () => {
+        onDragEnd();
     });
 
     // 初期化

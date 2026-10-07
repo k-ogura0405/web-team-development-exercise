@@ -2,13 +2,6 @@
    TOP画面 カルーセル＆バナー スタイル
    ========================================== */
 
-/* ==========================================
-   ★初心者マークのサイズ・位置の調整はここだけ触ればOK★
-   --mark-size : マークの大きさ（数字を大きくすると大きくなる）
-   --mark-left : 吹き出しの左端からの位置（大きくすると右へ／マイナスで左へ）
-   --mark-top  : 吹き出しの上端からの位置（大きくすると下へ／マイナスで上へ）
-   画面幅ごとに値を変えられます（下のメディアクエリ側で上書き）
-   ========================================== */
 :root {
     /* PC (993px以上) */
     --mark-size: 120px;
@@ -16,21 +9,21 @@
     --mark-top: -20px;
 }
 @media (max-width: 992px) {
-    :root { /* タブレット (769〜992px) */
+    :root {
         --mark-size: 110px;
         --mark-left: -2px;
         --mark-top: -18px;
     }
 }
 @media (max-width: 768px) {
-    :root { /* スマホ大 (481〜768px) */
+    :root {
         --mark-size: 85px;
         --mark-left: -2px;
         --mark-top: -14px;
     }
 }
 @media (max-width: 480px) {
-    :root { /* スマホ小 (480px以下) */
+    :root {
         --mark-size: 70px;
         --mark-left: -2px;
         --mark-top: -10px;
@@ -62,11 +55,12 @@
     transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
     width: 100%;
     will-change: transform;
+    touch-action: pan-y;  /* スマホのスワイプ検出用(縦スクロールは残す) */
 }
 
 .carousel-slide {
-    flex: 0 0 75%; /* スライド単体の幅 */
-    margin: 0 1.5%; /* スライド左右の隙間 (合計移動単位は 78%) */
+    flex: 0 0 75%;
+    margin: 0 1.5%;
     height: 400px;
     display: flex;
     text-decoration: none;
@@ -82,10 +76,9 @@
     transform: translateY(-2px);
 }
 
-/* スライド内のコンテンツレイアウト */
 .slide-text-content {
     flex: 1;
-    background-color: #001a57; /* 深い紺色 */
+    background-color: #001a57;
     color: #ffffff;
     padding: 40px;
     display: flex;
@@ -101,7 +94,7 @@
 }
 
 .slide-title .highlight {
-    color: #e87a1e; /* オレンジ */
+    color: #e87a1e;
 }
 
 .slide-title .orange-text {
@@ -126,15 +119,14 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    pointer-events: none; /* タッチドラッグ中に画像自体がブラウザのドラッグ操作対象になるのを防ぐ */
 }
 
-/* テキストプレースホルダー用の枠 */
 .placeholder-text {
     background-color: rgba(0, 26, 87, 0.05);
     border-right: 1px solid #eeeeee;
 }
 
-/* ドットインジケーター */
 .carousel-dots {
     display: flex;
     justify-content: center;
@@ -156,7 +148,54 @@
 }
 
 .dot.active {
-    background-color: #e87a1e; /* オレンジ */
+    background-color: #e87a1e;
+}
+
+/* ==========================================
+   ✅ 追加: PC/タブレット用 左右矢印ボタン
+========================================== */
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(243, 244, 248, 0.75); /* 紺色・半透明 */
+    color: #000000;
+    font-size: 26px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-arrow:hover {
+    background-color: rgba(232, 122, 30, 0.9); /* ホバー時オレンジ */
+}
+
+.carousel-arrow:active {
+    transform: translateY(-50%) scale(0.92);
+}
+
+.carousel-arrow-prev {
+    left: 10px;
+}
+
+.carousel-arrow-next {
+    right: 10px;
+}
+
+/* ✅ スマホ(768px以下)では矢印ボタンを隠し、スワイプ操作のみにする */
+@media (max-width: 768px) {
+    .carousel-arrow {
+        display: none;
+    }
 }
 
 /* --- バナー --- */
@@ -194,7 +233,6 @@
     align-items: center;
 }
 
-/* 吹き出しレイアウト (雲のもこもこ形状) */
 .banner-balloon-cloud {
     position: relative;
     width: 440px;
@@ -222,7 +260,6 @@
     height: var(--mark-size);
     z-index: 3;
     transform: rotate(-12deg);
-    /* 白フチと影をSVGに適用 */
     filter: drop-shadow(0 0 0 3px #ffffff) drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
 }
 
@@ -231,9 +268,16 @@
     height: 100%;
 }
 
+.shoshinsha-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
 .banner-text {
     position: relative;
-    z-index: 2; /* SVG背景の上に重ねる */
+    z-index: 2;
     color: #333333;
     text-align: center;
     display: flex;
@@ -255,7 +299,7 @@
 }
 
 .banner-badge-green {
-    color: #39a935; /* 緑色 */
+    color: #39a935;
     font-weight: 900;
     margin-right: 4px;
 }
@@ -267,7 +311,9 @@
     letter-spacing: 0.5px;
 }
 
-/* 詳しくはこちらアロー */
+/* 「詳しくはこちら」の視認性改善:
+   背景画像によって白文字が読みづらくなっていたので、
+   半透明の黒い背景チップ＋文字の輪郭線＋影を強めに追加 */
 .banner-more {
     position: absolute;
     right: 50px;
@@ -277,6 +323,9 @@
     flex-direction: column;
     align-items: flex-start;
     z-index: 2;
+    padding: 10px 16px;
+    background: rgba(0, 0, 0, 0.65);
+    border-radius: 8px;
 }
 
 .more-text {
@@ -284,7 +333,11 @@
     font-weight: bold;
     margin-bottom: 8px;
     letter-spacing: 1px;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    color: #ffffff;
+    text-shadow:
+        0 0 4px rgba(0, 0, 0, 0.9),
+        1px 1px 2px rgba(0, 0, 0, 0.9);
+    -webkit-text-stroke: 0.4px rgba(0, 0, 0, 0.5); /* 文字に薄い輪郭をつけてさらに読みやすく */
 }
 
 .more-arrow-line {
@@ -311,7 +364,7 @@
 @media (max-width: 992px) {
     .carousel-slide {
         flex: 0 0 85%;
-        margin: 0 1.5%; /* 移動単位は 88% */
+        margin: 0 1.5%;
         height: 350px;
     }
     .slide-text-content {
@@ -385,6 +438,7 @@
     .banner-more {
         right: 25px;
         bottom: 15px;
+        padding: 8px 12px;
     }
     .more-text {
         font-size: 14px;
@@ -398,11 +452,11 @@
 @media (max-width: 480px) {
     .carousel-slide {
         flex: 0 0 90%;
-        margin: 0 1%; /* 移動単位は 92% */
+        margin: 0 1%;
         height: 400px;
     }
     .slide-text-content.placeholder-text {
-        display: none; /* テキスト無しのスライドは画像のみにする */
+        display: none;
     }
     .carousel-slide.slide-2 .slide-image,
     .carousel-slide.slide-3 .slide-image {
@@ -429,6 +483,7 @@
     .banner-more {
         right: 15px;
         bottom: 10px;
+        padding: 6px 10px;
     }
     .more-text {
         font-size: 12px;
@@ -498,7 +553,7 @@
 .vehicle-card .card-line {
     width: 100%;
     height: 4px;
-    background-color: #e87a1e; /* オレンジ */
+    background-color: #e87a1e;
 }
 
 .vehicle-card .card-content {
@@ -520,7 +575,7 @@
 .vehicle-card .vehicle-price {
     font-size: 28px;
     font-weight: 800;
-    color: #e87a1e; /* オレンジ */
+    color: #e87a1e;
     margin: 0 0 10px 0;
     line-height: 1;
 }
@@ -536,17 +591,16 @@
     align-self: flex-end;
     font-size: 14px;
     font-weight: bold;
-    color: #001a57; /* 紺色（ブランドカラー） */
+    color: #001a57;
     text-decoration: none;
     transition: opacity 0.2s ease;
-    margin-top: auto; /* 下端に配置 */
+    margin-top: auto;
 }
 
 .vehicle-card .detail-link:hover {
     opacity: 0.8;
 }
 
-/* --- 車種・料金 レスポンシブ対応 --- */
 @media (max-width: 992px) {
     .vehicles-grid {
         gap: 30px;
@@ -564,7 +618,7 @@
 
 @media (max-width: 768px) {
     .vehicles-grid {
-        grid-template-columns: 1fr; /* 1列に */
+        grid-template-columns: 1fr;
         gap: 30px;
     }
     .vehicle-card .card-image {
@@ -592,11 +646,4 @@
     .vehicle-card .vehicle-price {
         font-size: 22px;
     }
-}
-
-.shoshinsha-mark img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
 }
