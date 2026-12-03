@@ -30,6 +30,7 @@ class CustomHeader extends HTMLElement {
                 <li class="nav-item"><a href="${htmlPath}UserGuide.html">初めての方へ</a></li>
                 <li class="nav-item"><a href="${htmlPath}AboutUs.html">会社概要</a></li>
                 <li class="nav-item"><a href="${htmlPath}Contact.html">お問い合わせ</a></li>
+                <li class="nav-item nav-item-reserve"><a href="${htmlPath}Reservation.html" class="nav-reserve-btn">ご予約</a></li>
               </ul>
             </nav>
           </div>
@@ -50,6 +51,9 @@ class CustomHeader extends HTMLElement {
             <li><a href="${htmlPath}AboutUs.html">会社概要</a></li>
             <li><a href="${htmlPath}Contact.html">お問い合わせ</a></li>
           </ul>
+          <div class="mobile-nav-reserve">
+            <a href="${htmlPath}Reservation.html" class="mobile-reserve-btn">ご予約はこちら</a>
+          </div>
           <div class="mobile-nav-contact">
             <span class="mobile-contact-label">お問い合わせはこちらから</span>
             <a href="tel:019-681-4623" class="mobile-contact-phone">
@@ -113,3 +117,29 @@ class CustomFooter extends HTMLElement {
   }
 }
 customElements.define('custom-footer', CustomFooter);
+
+// 予約ページへの導線バナー (各ページのフッター直前に <custom-reserve-cta> を置いて使用)
+class CustomReserveCta extends HTMLElement {
+  connectedCallback() {
+    const isHtmlDir = window.location.pathname.includes('/html/');
+    const htmlPath = isHtmlDir ? './' : 'html/';
+
+    this.innerHTML = `
+      <section class="reserve-cta">
+        <div class="reserve-cta-container">
+          <div class="reserve-cta-card">
+            <div class="reserve-cta-text">
+              <p class="reserve-cta-label">RESERVATION</p>
+              <h2 class="reserve-cta-title">レンタカーのご予約はこちらから</h2>
+              <p class="reserve-cta-desc">ご希望の日時・車種をフォームに入力するだけで、かんたんにご予約いただけます。</p>
+            </div>
+            <a href="${htmlPath}Reservation.html" class="reserve-cta-btn">
+              <span class="arrow">▶</span>ご予約はこちら
+            </a>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+}
+customElements.define('custom-reserve-cta', CustomReserveCta);
