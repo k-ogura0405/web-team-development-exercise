@@ -157,6 +157,24 @@ main {
   background-color: rgba(255, 255, 255, 0.08);
 }
 
+/* ヘッダー: ご予約ボタン (オレンジ) */
+.nav-item.nav-item-reserve {
+  border-right: none;
+  margin-left: 18px;
+}
+
+.nav-item-reserve .nav-reserve-btn {
+  background-color: #e87a1e;
+  border-radius: 4px;
+  padding: 7px 26px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.nav-item-reserve .nav-reserve-btn:hover {
+  opacity: 1;
+  background-color: #f38f3c;
+}
+
 /* ------------------------------------------
    ハンバーガーメニュー (モバイル用トグルボタン)
    ------------------------------------------ */
@@ -234,6 +252,29 @@ main {
 .mobile-nav-list a::before {
   content: "・";
   margin-right: 2px;
+}
+
+/* モバイルナビ内のご予約ボタン */
+.mobile-nav-reserve {
+  padding: 0 25px 20px;
+}
+
+.mobile-reserve-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 10px;
+  background-color: #e87a1e;
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: bold;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.mobile-reserve-btn:hover {
+  background-color: #f38f3c;
 }
 
 /* モバイルナビ内のお問い合わせエリア */
@@ -359,6 +400,89 @@ main {
 }
 
 /* ------------------------------------------
+   予約導線バナー (Web Component: custom-reserve-cta)
+   ------------------------------------------ */
+custom-reserve-cta {
+  display: block;
+}
+
+.reserve-cta {
+  width: 100%;
+  background-color: #fcfcfc;
+  padding: 0 0 70px 0;
+}
+
+.reserve-cta-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+.reserve-cta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background-color: #fffdf9; /* 薄いベージュ */
+  border: 1px solid #f2e2cf;
+  border-top: 4px solid #e87a1e; /* オレンジのアクセント */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 35px 45px;
+}
+
+.reserve-cta-label {
+  margin: 0 0 6px 0;
+  font-size: 13px;
+  font-weight: bold;
+  color: #e87a1e;
+  letter-spacing: 2px;
+}
+
+.reserve-cta-title {
+  margin: 0 0 10px 0;
+  font-size: 24px;
+  font-weight: bold;
+  color: #001a57;
+  letter-spacing: 0.5px;
+}
+
+.reserve-cta-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #444444;
+}
+
+.reserve-cta-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 320px;
+  height: 64px;
+  background-color: #e87a1e;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.reserve-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  background-color: #f38f3c;
+}
+
+.reserve-cta-btn .arrow {
+  font-size: 14px;
+}
+
+/* ------------------------------------------
    レスポンシブデザイン (タブレット・スマホ対応)
    ------------------------------------------ */
 @media (max-width: 992px) {
@@ -368,7 +492,7 @@ main {
     align-items: center;
     padding: 0 20px;
   }
-  
+
   .header-right {
     align-items: center;
     width: 100%;
@@ -384,7 +508,7 @@ main {
   .logo-en {
     font-size: 28px;
   }
-  
+
   .logo-ja {
     font-size: 13px;
     margin-left: 8px;
@@ -418,11 +542,11 @@ main {
     border-radius: 4px;
     padding: 6px 12px;
   }
-  
+
   .footer-contact-phone {
     font-size: 24px;
   }
-  
+
   /* スマホ表示時のお問い合わせボタン調整 */
   .footer-btn-contact-circle {
     position: fixed;
@@ -471,7 +595,7 @@ main {
   }
 
   .site-header.menu-open .mobile-nav-panel {
-    max-height: 600px;
+    max-height: 700px;
   }
 
   .site-header.menu-open .hamburger-icon {
@@ -480,5 +604,43 @@ main {
 
   .site-header.menu-open .hamburger-close {
     display: block;
+  }
+}
+
+
+/* ------------------------------------------
+   予約導線バナー レスポンシブ
+   ------------------------------------------ */
+@media (max-width: 992px) {
+  .reserve-cta-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .reserve-cta-btn {
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  .reserve-cta {
+    padding-bottom: 50px;
+  }
+  .reserve-cta-container {
+    padding: 0 15px;
+  }
+  .reserve-cta-card {
+    gap: 20px;
+    padding: 25px 18px;
+  }
+  .reserve-cta-title {
+    font-size: 19px;
+  }
+  .reserve-cta-desc {
+    font-size: 13px;
   }
 }

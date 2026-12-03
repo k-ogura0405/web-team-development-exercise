@@ -1,0 +1,155 @@
+/* ==========================================
+   予約画面 (Reservation.css)
+   ========================================== */
+
+.reservation-main {
+    width: 100%;
+    background-color: #fcfcfc;
+    padding: 40px 0 80px 0;
+    color: #333333;
+}
+
+.reservation-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+/* ページタイトル (他ページと同じスタイル) */
+.reservation-page-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #222222;
+    margin: 0 0 30px 0;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #222222;
+    letter-spacing: 1px;
+}
+
+/* 予約の案内ボックス */
+.reservation-intro {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #e87a1e; /* オレンジのアクセント */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 35px 40px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.reservation-lead {
+    font-size: 22px;
+    font-weight: bold;
+    color: #001a57;
+    margin: 0 0 15px 0;
+    letter-spacing: 0.5px;
+}
+
+.reservation-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #333333;
+    margin: 0 0 25px 0;
+}
+
+/* 電話予約の案内 */
+.reservation-tel {
+    border-top: 1px dashed #cccccc;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.reservation-tel-label {
+    font-size: 14px;
+    color: #555555;
+}
+
+.reservation-tel-number {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reservation-tel-number .phone-icon {
+    width: 24px;
+    height: 24px;
+    fill: #e87a1e;
+}
+
+.reservation-tel-number a {
+    color: #001a57;
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.reservation-tel-number a:hover {
+    opacity: 0.8;
+}
+
+.reservation-tel-hours {
+    font-size: 13px;
+    color: #666666;
+}
+
+/* Googleフォーム埋め込みエリア */
+.reservation-form-wrapper {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.reservation-form-wrapper iframe {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    border: 0;
+}
+
+/* --- レスポンシブ対応 --- */
+@media (max-width: 768px) {
+    .reservation-intro {
+        padding: 25px 20px;
+    }
+    .reservation-lead {
+        font-size: 19px;
+    }
+    .reservation-tel-number a {
+        font-size: 24px;
+    }
+    .reservation-form-wrapper {
+        padding: 10px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .reservation-main {
+        padding: 20px 0 50px 0;
+    }
+    .reservation-container {
+        padding: 0 15px;
+    }
+    .reservation-page-title {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+    .reservation-lead {
+        font-size: 17px;
+    }
+    .reservation-text {
+        font-size: 14px;
+        text-align: left;
+    }
+    .reservation-tel-number a {
+        font-size: 22px;
+    }
+}

@@ -170,8 +170,9 @@
 /* オレンジボタン */
 .guide-actions {
     display: flex;
+    flex-wrap: wrap; /* ボタン3つが横に収まらない幅では折り返す */
     justify-content: center;
-    gap: 40px;
+    gap: 20px 30px;
     margin-bottom: 30px;
 }
 
@@ -180,7 +181,8 @@
     align-items: center;
     justify-content: center;
     gap: 12px;
-    width: 320px;
+    width: calc((100% - 60px) / 3); /* 3つ並べても1行に収まる */
+    max-width: 320px;
     height: 64px;
     background-color: #e87a1e;
     color: #ffffff;
@@ -531,7 +533,7 @@
         flex-direction: column; /* スマホ/タブレットではステップを縦並び */
         gap: 10px;
     }
-    
+
     .flow-arrow {
         transform: rotate(90deg); /* 縦並びなので矢印を下に向ける */
         margin: 5px 0;
@@ -541,31 +543,31 @@
     .flow-arrow-connector {
         display: flex;
     }
-    
+
     .steps-row-bottom {
         padding-top: 0;
     }
-    
+
     .steps-flow-container {
         gap: 10px;
     }
-    
+
     .step-card {
         width: 100%;
         max-width: 480px;
         min-height: auto;
         padding: 20px;
     }
-    
+
     .step-badge {
         top: -10px;
     }
-    
+
     .prepare-grid {
         grid-template-columns: 1fr; /* 縦並び */
         gap: 30px;
     }
-    
+
     .prepare-card {
         max-width: 480px;
         margin: 0 auto;
@@ -579,7 +581,7 @@
         align-items: center;
         gap: 15px;
     }
-    
+
     .guide-orange-btn {
         width: 100%;
         max-width: 340px;
@@ -590,33 +592,33 @@
     .guide-main {
         padding: 20px 0 50px 0;
     }
-    
+
     .guide-section-title {
         font-size: 22px;
         margin-bottom: 20px;
     }
-    
+
     .guide-subtitle {
         font-size: 18px;
         margin: 25px 0;
     }
-    
+
     .guide-flow-summary {
         font-size: 16px;
         margin: 30px 0;
     }
-    
+
     .cards-visual-container {
         flex-direction: column;
         align-items: center;
         gap: 12px;
     }
-    
+
     .faq-question {
         font-size: 13px;
         padding: 14px 15px;
     }
-    
+
     .faq-answer {
         font-size: 13px;
         padding: 15px;

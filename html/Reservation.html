@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ご予約 | Eterno623 むつみ商会</title>
+    <!-- 共通スタイルシートの読み込み -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/Reservation.css">
+    <!-- 共通JavaScriptの読み込み (Web Components用) -->
+    <script src="../js/common.js" defer></script>
+</head>
+
+<body>
+    <!-- 共通ヘッダーコンポーネント -->
+    <custom-header></custom-header>
+
+    <main class="reservation-main">
+        <div class="reservation-container">
+            <h1 class="reservation-page-title">ご予約</h1>
+
+            <!-- 予約の案内 -->
+            <div class="reservation-intro">
+                <p class="reservation-lead">レンタカーのご予約はこちらのフォームから</p>
+                <p class="reservation-text">
+                    ご希望の日時・車種などの必要事項をご入力のうえ、送信してください。<br>
+                    内容を確認後、担当者より折り返しご連絡いたします。
+                </p>
+                <div class="reservation-tel">
+                    <span class="reservation-tel-label">お電話でのご予約も承っております</span>
+                    <span class="reservation-tel-number">
+                        <svg class="phone-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        <a href="tel:019-681-4623">019-681-4623</a>
+                    </span>
+                    <span class="reservation-tel-hours">営業時間：A.M 9:00 〜 P.M 7:00　毎週水曜日休み</span>
+                </div>
+            </div>
+
+            <!-- Googleフォーム (予約フォーム) の埋め込み -->
+            <div class="reservation-form-wrapper">
+                <iframe></iframe>
+            </div>
+        </div>
+    </main>
+
+    <!-- 共通フッターコンポーネント -->
+    <custom-footer></custom-footer>
+</body>
+
+</html>
