@@ -51,16 +51,29 @@
 }
 
 .carousel-track {
+    /* レスポンシブ用の値はCSS変数で管理 (メディアクエリで上書き)。
+       --slide-width / --slide-margin は % の数値(単位なし)。
+       JSは --index (表示中スライド番号) と --drag (ドラッグ量px) だけを書き換える */
+    --slide-width: 75;
+    --slide-margin: 1.5;
+    --slide-step: calc(var(--slide-width) + var(--slide-margin) * 2);
+    --index: 1;
+    --drag: 0px;
     display: flex;
+    transform: translateX(calc(((100 - var(--slide-step)) / 2 - var(--index) * var(--slide-step)) * 1% + var(--drag)));
     transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
     width: 100%;
     will-change: transform;
     touch-action: pan-y;  /* スマホのスワイプ検出用(縦スクロールは残す) */
 }
 
+.carousel-track.no-transition {
+    transition: none;
+}
+
 .carousel-slide {
-    flex: 0 0 75%;
-    margin: 0 1.5%;
+    flex: 0 0 calc(var(--slide-width) * 1%);
+    margin: 0 calc(var(--slide-margin) * 1%);
     height: 400px;
     display: flex;
     text-decoration: none;
@@ -362,9 +375,11 @@
 
 /* --- レスポンシブ対応 --- */
 @media (max-width: 992px) {
+    .carousel-track {
+        --slide-width: 85;
+        --slide-margin: 1.5;
+    }
     .carousel-slide {
-        flex: 0 0 85%;
-        margin: 0 1.5%;
         height: 350px;
     }
     .slide-text-content {
@@ -450,9 +465,11 @@
 }
 
 @media (max-width: 480px) {
+    .carousel-track {
+        --slide-width: 90;
+        --slide-margin: 1;
+    }
     .carousel-slide {
-        flex: 0 0 90%;
-        margin: 0 1%;
         height: 400px;
     }
     .slide-text-content.placeholder-text {
