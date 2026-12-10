@@ -23,32 +23,18 @@ document.addEventListener('DOMContentLoaded', () => {
     let isTransitioning = false;
     let shouldResetAfterTransition = false;
 
-    function getCarouselParams() {
-        const width = window.innerWidth;
-        if (width > 992) {
-            return { slideWidthRatio: 78, initialOffset: 11 };
-        } else if (width > 480) {
-            return { slideWidthRatio: 88, initialOffset: 6 };
-        } else {
-            return { slideWidthRatio: 92, initialOffset: 4 };
-        }
-    }
-
     function updateDots() {
         dots.forEach((dot, idx) => {
             dot.classList.toggle('active', idx === currentIndex);
         });
     }
 
-    function getOffsetPercent(displayIndex) {
-        const params = getCarouselParams();
-        return params.initialOffset - (displayIndex * params.slideWidthRatio);
-    }
-
+    // 位置・幅の計算(PC/タブレット/スマホの違い)はCSS側(top.css)で行う。
+    // JSは表示中スライド番号(--index)を渡し、アニメ有無をクラスで切り替えるだけ。
     function updateCarousel(displayIndex, animate = true) {
-        const offset = getOffsetPercent(displayIndex);
-        track.style.transition = animate ? 'transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1)' : 'none';
-        track.style.transform = `translateX(${offset}%)`;
+        track.classList.toggle('no-transition', !animate);
+        track.style.setProperty('--drag', '0px');
+        track.style.setProperty('--index', displayIndex);
         updateDots();
     }
 
@@ -151,11 +137,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 画面リサイズ時に位置を再計算して再調整
-    window.addEventListener('resize', () => {
-        updateCarousel(currentDisplayIndex, false);
-    });
-
     // ==========================================
     // ✅ タッチ操作(スマホ・タブレット)のみ残す。
     //    マウスのドラッグ操作はPCで誤作動しやすいため廃止し、
@@ -164,25 +145,20 @@ document.addEventListener('DOMContentLoaded', () => {
     let isDragging = false;
     let dragStartX = 0;
     let dragCurrentX = 0;
-    let dragStartOffsetPercent = 0;
 
     function onDragStart(clientX) {
         if (isTransitioning) return;
         isDragging = true;
         dragStartX = clientX;
         dragCurrentX = clientX;
-        dragStartOffsetPercent = getOffsetPercent(currentDisplayIndex);
         stopAutoPlay();
-        track.style.transition = 'none';
+        track.classList.add('no-transition');
     }
 
     function onDragMove(clientX) {
         if (!isDragging) return;
         dragCurrentX = clientX;
-        const deltaPx = dragCurrentX - dragStartX;
-        const trackWidthPx = track.getBoundingClientRect().width;
-        const deltaPercent = (deltaPx / trackWidthPx) * 100;
-        track.style.transform = `translateX(${dragStartOffsetPercent + deltaPercent}%)`;
+        track.style.setProperty('--drag', `${dragCurrentX - dragStartX}px`);
     }
 
     function onDragEnd() {
@@ -199,6 +175,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             updateCarousel(currentDisplayIndex, true);
         }
+        // goToNext/goToPrev の場合も、ドラッグ量を戻してアニメ有効にする
+        track.classList.remove('no-transition');
 
         resetAutoPlay();
         dragStartX = dragCurrentX;
